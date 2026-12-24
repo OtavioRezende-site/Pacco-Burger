@@ -14,7 +14,8 @@
 <meta name="twitter:title" content="Pacco Burger | Hamburgueria em Maricá">
 <meta name="twitter:description" content="A melhor parte do seu dia. A fome bateu? Pede um Pacco.">
 <meta name="twitter:image" content="https://otaviorezende-site.github.io/Pacco-Burger/assets/prime-cheddar.jpg">
-<link rel="icon" href="assets/logo.jpg">
+<link rel="icon" href="assets/logo.webp">
+<link rel="preload" as="image" href="assets/combo-casal.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
@@ -94,7 +95,7 @@ section{padding:96px 0}
 .sec-head h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(42px,6vw,72px);line-height:.95}
 .sec-head h2 em{font-style:normal;color:var(--red)}
 .sec-head p{max-width:430px;color:var(--muted);font-size:17px;line-height:1.55;font-weight:600}
-.reveal{opacity:0;transform:translateY(44px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal{opacity:1;transform:translateY(14px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
 /* destaques */
@@ -102,7 +103,7 @@ section{padding:96px 0}
 .dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .dest-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 44px rgba(29,11,11,.10);transition:transform .35s}
 .dest-card:hover{transform:translateY(-8px) rotate(-.6deg)}
-.dest-card .ph{position:relative;overflow:hidden}
+.dest-card .ph{position:relative;overflow:hidden;background:#f6e3d3}
 .dest-card .ph img{width:100%;aspect-ratio:1/.82;object-fit:cover;transition:transform .6s}
 .dest-card:hover .ph img{transform:scale(1.07)}
 .tag{position:absolute;top:16px;left:16px;background:var(--cheddar);color:var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:8px 13px;border-radius:999px;transform:rotate(-3deg)}
@@ -129,14 +130,14 @@ section{padding:96px 0}
 .menu-cat-head p{color:var(--muted);font-weight:700}
 .burger-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px}
 .burger-card{display:grid;grid-template-columns:44% 56%;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px rgba(29,11,11,.09)}
-.burger-card .ph{position:relative;min-height:270px}
+.burger-card .ph{position:relative;min-height:270px;background:#f6e3d3}
 .burger-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .burger-body{padding:26px;display:flex;flex-direction:column}
 .burger-body h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:27px;margin-bottom:8px}
 .burger-body p{color:var(--muted);line-height:1.55;font-size:14.5px;font-weight:500;flex:1}
 .list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
 .list-item{display:flex;gap:18px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 12px 32px rgba(29,11,11,.08);align-items:center}
-.list-item img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none}
+.list-item img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none;background:#f6e3d3}
 .list-item h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;margin-bottom:4px}
 .list-item p{color:var(--muted);font-size:13.5px;line-height:1.5;font-weight:500}
 .list-item .price-row{margin-top:10px}
@@ -261,7 +262,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio">
-      <img src="assets/logo.jpg" alt="Mascote da Pacco Burger">
+      <img src="assets/logo.webp" alt="Mascote da Pacco Burger">
       <span class="brand-name">Pacco<small>Burger Maricá</small></span>
     </a>
     <nav class="nav">
@@ -294,8 +295,8 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
         </div>
       </div>
       <div class="hero-media">
-        <img class="hero-logo" src="assets/logo.jpg" alt="Mascote de bigode da Pacco">
-        <img class="main" src="assets/combo-casal.jpg" alt="Burgers e batatas da Pacco Burger sobre mesa de madeira">
+        <img class="hero-logo" src="assets/logo.webp" alt="Mascote de bigode da Pacco">
+        <img class="main" fetchpriority="high" decoding="async" src="assets/combo-casal.webp" alt="Burgers e batatas da Pacco Burger sobre mesa de madeira">
         <div class="float-card fc1"><small>Mais pedido</small><strong>Prime Cheddar</strong></div>
         <div class="float-card fc2"><small>Combo casal</small><strong>Batata grátis</strong></div>
       </div>
@@ -344,15 +345,15 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
         <div class="price">R$ 95,40</div>
         <button class="btn btn-red" data-add="combo-casal">Adicionar à sacola</button>
       </div>
-      <img src="assets/combo-casal.jpg" alt="Combo casal da Pacco com burgers batatas e bebidas">
+      <img src="assets/combo-casal.webp" alt="Combo casal da Pacco com burgers batatas e bebidas">
     </div>
   </section>
 
   <section class="sobre" id="sobre">
     <div class="wrap sobre-grid">
       <div class="sobre-photos reveal">
-        <img class="a" src="assets/batata-crocante.jpg" alt="Batata frita crocante na embalagem da Pacco">
-        <img class="b" src="assets/double-crunch.jpg" alt="Burger Double Crunch com Catupiry e farofa de bacon">
+        <img class="a" src="assets/batata-crocante.webp" alt="Batata frita crocante na embalagem da Pacco">
+        <img class="b" src="assets/double-crunch.webp" alt="Burger Double Crunch com Catupiry e farofa de bacon">
       </div>
       <div class="reveal">
         <span class="kicker" style="background:#fff;color:var(--red)">A Pacco</span>
@@ -436,7 +437,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 
   <div class="final-cta">
     <div class="wrap">
-      <img src="assets/logo.jpg" alt="Mascote da Pacco Burger">
+      <img src="assets/logo.webp" alt="Mascote da Pacco Burger">
       <h2>A melhor parte<br>do seu dia</h2>
       <p>A fome bateu? Então já sabe o que fazer.</p>
       <div class="row">
@@ -452,7 +453,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="#inicio">
-        <img src="assets/logo.jpg" alt="Mascote da Pacco Burger">
+        <img src="assets/logo.webp" alt="Mascote da Pacco Burger">
         <span class="brand-name">Pacco<small style="color:#cdb9b3">Burger Maricá</small></span>
       </a>
       <nav>
@@ -471,7 +472,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 <div class="drawer-bg" id="drawerBg"></div>
 <aside class="drawer" id="drawer" aria-label="Sua sacola">
   <div class="drawer-head">
-    <img src="assets/logo.jpg" alt="Mascote da Pacco">
+    <img src="assets/logo.webp" alt="Mascote da Pacco">
     <h3>Sua sacola</h3>
     <button class="close-x" id="closeCart" aria-label="Fechar sacola">✕</button>
   </div>
@@ -487,23 +488,23 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 
 <script>
 const ITEMS = [
- {id:"combinho",cat:"combos",name:"Combinho",price:45.70,tag:"Mais pedido",img:"assets/combinho.jpg",desc:"Um Burger Basic, uma porção de batata e uma bebida bem gelada. Aquele combinho individual no precinho para você matar sua fome."},
- {id:"combo-casal",cat:"combos",name:"Combo Casal com Batata Grátis",price:95.40,tag:"Mais pedido",img:"assets/combo-casal.jpg",desc:"Dois Fresh Salad completos e duas bebidas geladas, e você ainda ganha duas batatas fritas crocantes grátis. O melhor custo benefício para comer a dois."},
- {id:"combo-viciados",cat:"combos",name:"Combo Viciados em Cheddar e Bacon",price:59.80,tag:"Recomendado",img:"assets/combo-viciados.jpg",desc:"Um Prime Cheddar com uma Batata Especial de aproximadamente 250g, coberta com creme de cheddar e farofa de bacon defumado crocante."},
- {id:"basic",cat:"burgers",name:"Basic",price:25.90,tag:"Mais pedido",img:"assets/basic.jpg",desc:"O básico bem feito. Burger smash de 80g selado na chapa com aquela crostinha perfeita, duas fatias de cheddar derretido e maionese defumada artesanal no brioche macio selado na manteiga."},
- {id:"prime-cheddar",cat:"burgers",name:"Prime Cheddar",price:37.90,tag:"Mais pedido",img:"assets/prime-cheddar.jpg",desc:"Muito cheddar e crocância. Dois burgers smash de 80g, fatias de cheddar, creme de queijo cheddar quentinho e uma generosa farofa de bacon defumado bem crocante no pão brioche."},
- {id:"double-crunch",cat:"burgers",name:"Double Crunch",price:38.90,tag:"Recomendado",img:"assets/double-crunch.jpg",desc:"Dois burgers smash de 80g, cheddar derretido, o legítimo Catupiry Original cremoso e uma camada generosa de farofa de bacon defumado bem crocante no brioche amanteigado. Suculência e crocância juntas."},
- {id:"classic-bacon",cat:"burgers",name:"Classic Bacon",price:39.90,tag:"Recomendado",img:"assets/classic-bacon.jpg",desc:"O queridinho dos viciados em bacon. Dois burgers smash de 80g, duplo cheddar derretido, tiras de bacon crocante e maionese defumada artesanal no brioche amanteigado."},
- {id:"fresh-salad",cat:"burgers",name:"Fresh Salad",price:27.90,tag:"",img:"assets/fresh-salad.jpg",desc:"Para quem busca um hambúrguer leve e muito saboroso. Burger smash de 80g, cheddar derretido, alface americana picadinha, tomate, cebola roxa e molho ranch artesanal no brioche selado."},
- {id:"batata-crocante",cat:"acompanhamentos",name:"Batata Frita Crocante",price:15.90,tag:"Recomendado",img:"assets/batata-crocante.jpg",desc:"O acompanhamento perfeito para o seu burger. Porção individual de aproximadamente 150g, bem quentinha, sequinha e crocante por fora."},
- {id:"batata-especial",cat:"acompanhamentos",name:"Batata Especial Cheddar e Bacon",price:29.90,tag:"",img:"assets/batata-especial.jpg",desc:"Porção generosa de aproximadamente 300g de batata frita crocante, turbinada com bastante creme de cheddar quentinho e farofa de bacon crocante. Perfeita para dividir ou comer tudo sozinho."},
- {id:"coca",cat:"bebidas",name:"Coca Cola 350ml",price:9.90,tag:"Mais pedido",img:"assets/coca.jpg",desc:"Coca geladinha para acompanhar o seu Pacco."},
- {id:"coca-zero",cat:"bebidas",name:"Coca Cola Zero 350ml",price:9.90,tag:"",img:"assets/coca-zero.jpg",desc:"Coca Zero geladinha para acompanhar o seu Pacco."},
- {id:"guarana",cat:"bebidas",name:"Guaraná 350ml",price:9.90,tag:"",img:"assets/guarana.jpg",desc:"Guaraná geladinho para acompanhar o seu Pacco."},
- {id:"guarana-zero",cat:"bebidas",name:"Guaraná Zero 350ml",price:9.90,tag:"",img:"assets/guarana-zero.jpg",desc:"Guaraná Zero geladinho para acompanhar o seu Pacco."},
- {id:"molho-ranch",cat:"molhos",name:"Molho Ranch",price:3.90,tag:"",img:"assets/molho-ranch.jpg",desc:"Extremamente cremoso e perfeito para qualquer burger."},
- {id:"maionese-defumada",cat:"molhos",name:"Maionese Defumada Artesanal",price:3.90,tag:"Recomendado",img:"assets/maionese-defumada.jpg",desc:"Sabor defumado que combina perfeitamente com qualquer tipo de burger."},
- {id:"creme-cheddar",cat:"molhos",name:"Creme de Cheddar",price:3.90,tag:"",img:"assets/creme-cheddar.jpg",desc:"Nosso delicioso creme de cheddar feito na casa. Extremamente cremoso e saboroso."}
+ {id:"combinho",cat:"combos",name:"Combinho",price:45.70,tag:"Mais pedido",img:"assets/combinho.webp",desc:"Um Burger Basic, uma porção de batata e uma bebida bem gelada. Aquele combinho individual no precinho para você matar sua fome."},
+ {id:"combo-casal",cat:"combos",name:"Combo Casal com Batata Grátis",price:95.40,tag:"Mais pedido",img:"assets/combo-casal.webp",desc:"Dois Fresh Salad completos e duas bebidas geladas, e você ainda ganha duas batatas fritas crocantes grátis. O melhor custo benefício para comer a dois."},
+ {id:"combo-viciados",cat:"combos",name:"Combo Viciados em Cheddar e Bacon",price:59.80,tag:"Recomendado",img:"assets/combo-viciados.webp",desc:"Um Prime Cheddar com uma Batata Especial de aproximadamente 250g, coberta com creme de cheddar e farofa de bacon defumado crocante."},
+ {id:"basic",cat:"burgers",name:"Basic",price:25.90,tag:"Mais pedido",img:"assets/basic.webp",desc:"O básico bem feito. Burger smash de 80g selado na chapa com aquela crostinha perfeita, duas fatias de cheddar derretido e maionese defumada artesanal no brioche macio selado na manteiga."},
+ {id:"prime-cheddar",cat:"burgers",name:"Prime Cheddar",price:37.90,tag:"Mais pedido",img:"assets/prime-cheddar.webp",desc:"Muito cheddar e crocância. Dois burgers smash de 80g, fatias de cheddar, creme de queijo cheddar quentinho e uma generosa farofa de bacon defumado bem crocante no pão brioche."},
+ {id:"double-crunch",cat:"burgers",name:"Double Crunch",price:38.90,tag:"Recomendado",img:"assets/double-crunch.webp",desc:"Dois burgers smash de 80g, cheddar derretido, o legítimo Catupiry Original cremoso e uma camada generosa de farofa de bacon defumado bem crocante no brioche amanteigado. Suculência e crocância juntas."},
+ {id:"classic-bacon",cat:"burgers",name:"Classic Bacon",price:39.90,tag:"Recomendado",img:"assets/classic-bacon.webp",desc:"O queridinho dos viciados em bacon. Dois burgers smash de 80g, duplo cheddar derretido, tiras de bacon crocante e maionese defumada artesanal no brioche amanteigado."},
+ {id:"fresh-salad",cat:"burgers",name:"Fresh Salad",price:27.90,tag:"",img:"assets/fresh-salad.webp",desc:"Para quem busca um hambúrguer leve e muito saboroso. Burger smash de 80g, cheddar derretido, alface americana picadinha, tomate, cebola roxa e molho ranch artesanal no brioche selado."},
+ {id:"batata-crocante",cat:"acompanhamentos",name:"Batata Frita Crocante",price:15.90,tag:"Recomendado",img:"assets/batata-crocante.webp",desc:"O acompanhamento perfeito para o seu burger. Porção individual de aproximadamente 150g, bem quentinha, sequinha e crocante por fora."},
+ {id:"batata-especial",cat:"acompanhamentos",name:"Batata Especial Cheddar e Bacon",price:29.90,tag:"",img:"assets/batata-especial.webp",desc:"Porção generosa de aproximadamente 300g de batata frita crocante, turbinada com bastante creme de cheddar quentinho e farofa de bacon crocante. Perfeita para dividir ou comer tudo sozinho."},
+ {id:"coca",cat:"bebidas",name:"Coca Cola 350ml",price:9.90,tag:"Mais pedido",img:"assets/coca.webp",desc:"Coca geladinha para acompanhar o seu Pacco."},
+ {id:"coca-zero",cat:"bebidas",name:"Coca Cola Zero 350ml",price:9.90,tag:"",img:"assets/coca-zero.webp",desc:"Coca Zero geladinha para acompanhar o seu Pacco."},
+ {id:"guarana",cat:"bebidas",name:"Guaraná 350ml",price:9.90,tag:"",img:"assets/guarana.webp",desc:"Guaraná geladinho para acompanhar o seu Pacco."},
+ {id:"guarana-zero",cat:"bebidas",name:"Guaraná Zero 350ml",price:9.90,tag:"",img:"assets/guarana-zero.webp",desc:"Guaraná Zero geladinho para acompanhar o seu Pacco."},
+ {id:"molho-ranch",cat:"molhos",name:"Molho Ranch",price:3.90,tag:"",img:"assets/molho-ranch.webp",desc:"Extremamente cremoso e perfeito para qualquer burger."},
+ {id:"maionese-defumada",cat:"molhos",name:"Maionese Defumada Artesanal",price:3.90,tag:"Recomendado",img:"assets/maionese-defumada.webp",desc:"Sabor defumado que combina perfeitamente com qualquer tipo de burger."},
+ {id:"creme-cheddar",cat:"molhos",name:"Creme de Cheddar",price:3.90,tag:"",img:"assets/creme-cheddar.webp",desc:"Nosso delicioso creme de cheddar feito na casa. Extremamente cremoso e saboroso."}
 ];
 const CATS = [
  {id:"combos",title:"Combos",em:"para a fome grande",sub:"Pra quem tá com fome de verdade",type:"burger"},
@@ -523,7 +524,7 @@ document.getElementById("marquee").innerHTML = [...words,...words].map(w=>`<span
 document.getElementById("destGrid").innerHTML = ["prime-cheddar","double-crunch","classic-bacon"].map(id=>{
   const i=byId(id);
   return `<article class="dest-card reveal">
-    <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="lazy">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
+    <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" decoding="async">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
     <div class="dest-body"><h3>${i.name}</h3><p>${i.desc}</p>
     <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
   </article>`;
@@ -539,12 +540,12 @@ document.getElementById("menuRoot").innerHTML = CATS.map(c=>{
   const items=ITEMS.filter(i=>i.cat===c.id);
   const cards=items.map(i=> c.type==="burger"
     ? `<article class="burger-card reveal" data-name="${i.name.toLowerCase()}">
-        <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="lazy">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
+        <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" decoding="async">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
         <div class="burger-body"><h4>${i.name}</h4><p>${i.desc}</p>
         <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
       </article>`
     : `<article class="list-item reveal" data-name="${i.name.toLowerCase()}">
-        <img src="${i.img}" alt="${i.name} da Pacco Burger" loading="lazy">
+        <img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" decoding="async">
         <div><h4>${i.name}</h4><p>${i.desc}</p>
         <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
       </article>`).join("");
@@ -630,8 +631,8 @@ renderCart();
 
 /* animacoes de rolagem */
 const io=new IntersectionObserver(entries=>{
-  entries.forEach(en=>{ if(en.isIntersecting)en.target.classList.add("in"); else en.target.classList.remove("in"); });
-},{threshold:.12});
+  entries.forEach(en=>{ if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);} });
+},{threshold:0,rootMargin:"240px 0px"});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 </script>
 </body>
