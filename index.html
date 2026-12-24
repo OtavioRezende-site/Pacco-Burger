@@ -112,7 +112,7 @@ section{padding:96px 0}
 .dest-body p{color:var(--muted);line-height:1.55;font-weight:500;font-size:15px;min-height:70px}
 .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
 .price{font-family:'Anton',sans-serif;font-size:30px;color:var(--red)}
-.add-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.06em;padding:13px 20px;border-radius:999px;transition:background .25s,transform .25s}
+.add-btn{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;flex:none;background:var(--ink);color:#fff;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.06em;padding:13px 20px;border-radius:999px;transition:background .25s,transform .25s}
 .add-btn:hover{background:var(--red);transform:translateY(-2px)}
 
 /* cardapio */
@@ -125,7 +125,7 @@ section{padding:96px 0}
 .search input{border:none;outline:none;font-family:inherit;font-weight:700;font-size:14px;padding:12px 0;width:150px;background:transparent}
 .menu-cat{padding:64px 0 8px}
 .menu-cat-head{display:flex;align-items:baseline;gap:18px;margin-bottom:8px;flex-wrap:wrap}
-.menu-cat-head h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(36px,5vw,56px)}
+.menu-cat-head h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(30px,5vw,56px);overflow-wrap:break-word;max-width:100%}
 .menu-cat-head h3 em{font-style:normal;color:var(--red)}
 .menu-cat-head p{color:var(--muted);font-weight:700}
 .burger-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px}
@@ -254,6 +254,8 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
   .feat strong{font-size:24px}
   section{padding:70px 0}
   .list-item img{width:86px;height:86px}
+  .list-item .price-row{flex-wrap:wrap}
+  .menu-cat-head h3{font-size:32px}
 }
 </style>
 </head>
