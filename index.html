@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pacco Burger | Hamburgueria em Maricá</title>
+<meta name="description" content="A melhor parte do seu dia. Smash burgers, combos, batatas crocantes e molhos exclusivos em Itapeba, Maricá. A fome bateu? Pede um Pacco.">
+<meta property="og:title" content="Pacco Burger | Hamburgueria em Maricá">
+<meta property="og:description" content="A melhor parte do seu dia. Smash burgers, combos, batatas crocantes e molhos exclusivos em Maricá.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://otaviorezende-site.github.io/Pacco-Burger/">
+<meta property="og:image" content="https://otaviorezende-site.github.io/Pacco-Burger/assets/prime-cheddar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pacco Burger | Hamburgueria em Maricá">
+<meta name="twitter:description" content="A melhor parte do seu dia. A fome bateu? Pede um Pacco.">
+<meta name="twitter:image" content="https://otaviorezende-site.github.io/Pacco-Burger/assets/prime-cheddar.jpg">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#e30613; --red-dark:#b3000f; --red-deep:#7d000a; --cream:#fff6ea; --paper:#fffdf8;
+  --ink:#1d0b0b; --muted:#6f5550; --cheddar:#ffb400; --green:#1faa59; --radius:26px;
+  --shadow:0 24px 60px rgba(125,0,10,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Archivo',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+.display{font-family:'Anton',sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.wrap{width:min(1220px,92vw);margin:0 auto}
+
+/* topo */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(255,253,248,.92);backdrop-filter:blur(14px);border-bottom:3px solid var(--red)}
+.topbar-in{display:flex;align-items:center;gap:18px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
+.brand img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:3px solid var(--red)}
+.brand-name{font-family:'Anton',sans-serif;font-size:30px;line-height:.9;color:var(--red);text-transform:uppercase}
+.brand-name small{display:block;font-family:'Archivo',sans-serif;font-weight:800;font-size:10px;letter-spacing:.34em;color:var(--ink)}
+.nav{display:flex;gap:26px;font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.nav a{position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red);transition:width .3s}
+.nav a:hover::after{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:14px 26px;font-size:14px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 14px 30px rgba(227,6,19,.35)}
+.btn-red:hover{background:var(--red-dark)}
+.btn-white{background:#fff;color:var(--red)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-outline{border:3px solid var(--ink);color:var(--ink);background:transparent}
+.cart-btn{position:relative;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:21px;flex:none}
+.cart-count{position:absolute;top:-4px;right:-4px;background:var(--cheddar);color:var(--ink);font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
+
+/* hero */
+.hero{position:relative;padding:150px 0 0;background:var(--red);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 34px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 34px)}
+.hero::after{content:"PACCO PACCO PACCO";position:absolute;bottom:26px;left:-10px;font-family:'Anton',sans-serif;font-size:clamp(90px,17vw,240px);line-height:.8;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:110px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding:9px 16px;border-radius:999px;transform:rotate(-2deg)}
+.hero h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(58px,8.4vw,118px);line-height:.92;margin:24px 0 8px;text-shadow:0 8px 0 rgba(0,0,0,.16)}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:3px #fff}
+.hero-sub{font-size:clamp(18px,2.2vw,23px);line-height:1.45;font-weight:600;max-width:560px;color:#ffe9e4}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 34px}
+.hero-info{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.24);border:1.5px solid rgba(255,255,255,.45);padding:10px 16px;border-radius:999px;font-weight:800;font-size:14px}
+.chip .star{color:var(--cheddar)}
+.hero-media{position:relative}
+.hero-media .main{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:38px;border:6px solid #fff;box-shadow:var(--shadow);transform:rotate(2.5deg)}
+.hero-logo{position:absolute;top:-34px;left:-30px;width:128px;height:128px;border-radius:50%;border:6px solid #fff;object-fit:cover;box-shadow:var(--shadow);animation:float 4.5s ease-in-out infinite;z-index:3}
+.float-card{position:absolute;background:#fff;color:var(--ink);border-radius:20px;padding:14px 18px;box-shadow:var(--shadow);z-index:3}
+.float-card small{display:block;font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:10px;color:var(--red)}
+.float-card strong{font-family:'Anton',sans-serif;font-size:24px;font-weight:400}
+.fc1{right:-14px;top:38px;transform:rotate(3deg);animation:float 5s ease-in-out infinite}
+.fc2{left:-18px;bottom:34px;transform:rotate(-3deg);animation:float 5.6s ease-in-out infinite reverse}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.checker{height:34px;background:repeating-conic-gradient(var(--red) 0% 25%,#fff 0% 50%) 0 0/34px 34px;position:relative;z-index:2}
+
+/* letreiro */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;padding:16px 0}
+.marquee-track{display:flex;gap:0;width:max-content;animation:slide 26s linear infinite}
+.marquee span{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:24px;padding:0 18px;white-space:nowrap}
+.marquee .dot{color:var(--red)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* secoes */
+section{padding:96px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:44px;flex-wrap:wrap}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-weight:900;text-transform:uppercase;letter-spacing:.14em;font-size:11px;padding:7px 14px;border-radius:999px;transform:rotate(-1.5deg);margin-bottom:16px}
+.sec-head h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(42px,6vw,72px);line-height:.95}
+.sec-head h2 em{font-style:normal;color:var(--red)}
+.sec-head p{max-width:430px;color:var(--muted);font-size:17px;line-height:1.55;font-weight:600}
+.reveal{opacity:0;transform:translateY(44px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* destaques */
+.destaques{background:var(--cream)}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dest-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 44px rgba(29,11,11,.10);transition:transform .35s}
+.dest-card:hover{transform:translateY(-8px) rotate(-.6deg)}
+.dest-card .ph{position:relative;overflow:hidden}
+.dest-card .ph img{width:100%;aspect-ratio:1/.82;object-fit:cover;transition:transform .6s}
+.dest-card:hover .ph img{transform:scale(1.07)}
+.tag{position:absolute;top:16px;left:16px;background:var(--cheddar);color:var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:8px 13px;border-radius:999px;transform:rotate(-3deg)}
+.dest-body{padding:24px}
+.dest-body h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;margin-bottom:8px}
+.dest-body p{color:var(--muted);line-height:1.55;font-weight:500;font-size:15px;min-height:70px}
+.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:12px}
+.price{font-family:'Anton',sans-serif;font-size:30px;color:var(--red)}
+.add-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;font-weight:900;text-transform:uppercase;font-size:12px;letter-spacing:.06em;padding:13px 20px;border-radius:999px;transition:background .25s,transform .25s}
+.add-btn:hover{background:var(--red);transform:translateY(-2px)}
+
+/* cardapio */
+.catbar{position:sticky;top:76px;z-index:40;background:rgba(255,253,248,.94);backdrop-filter:blur(12px);padding:14px 0;border-bottom:2px dashed rgba(227,6,19,.35)}
+.catbar-in{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.catbar-in::-webkit-scrollbar{display:none}
+.cat-pill{flex:none;font-weight:900;text-transform:uppercase;letter-spacing:.05em;font-size:13px;padding:12px 22px;border-radius:999px;border:2.5px solid var(--ink);transition:all .25s}
+.cat-pill:hover,.cat-pill.active{background:var(--red);border-color:var(--red);color:#fff}
+.search{margin-left:auto;flex:none;display:flex;align-items:center;gap:9px;border:2.5px solid var(--ink);border-radius:999px;padding:0 18px;background:#fff}
+.search input{border:none;outline:none;font-family:inherit;font-weight:700;font-size:14px;padding:12px 0;width:150px;background:transparent}
+.menu-cat{padding:64px 0 8px}
+.menu-cat-head{display:flex;align-items:baseline;gap:18px;margin-bottom:8px;flex-wrap:wrap}
+.menu-cat-head h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(36px,5vw,56px)}
+.menu-cat-head h3 em{font-style:normal;color:var(--red)}
+.menu-cat-head p{color:var(--muted);font-weight:700}
+.burger-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px}
+.burger-card{display:grid;grid-template-columns:44% 56%;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px rgba(29,11,11,.09)}
+.burger-card .ph{position:relative;min-height:270px}
+.burger-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.burger-body{padding:26px;display:flex;flex-direction:column}
+.burger-body h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:27px;margin-bottom:8px}
+.burger-body p{color:var(--muted);line-height:1.55;font-size:14.5px;font-weight:500;flex:1}
+.list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+.list-item{display:flex;gap:18px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 12px 32px rgba(29,11,11,.08);align-items:center}
+.list-item img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none}
+.list-item h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;margin-bottom:4px}
+.list-item p{color:var(--muted);font-size:13.5px;line-height:1.5;font-weight:500}
+.list-item .price-row{margin-top:10px}
+.list-item .price{font-size:23px}
+.list-item .add-btn{padding:10px 16px}
+.empty{display:none;text-align:center;padding:60px 20px;color:var(--muted);font-weight:800;font-size:18px}
+
+/* banner casal */
+.casal{background:var(--ink);color:#fff;border-radius:44px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin:70px auto 0;width:min(1220px,92vw)}
+.casal-txt{padding:clamp(36px,6vw,72px)}
+.casal-txt h3{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(40px,5.4vw,66px);line-height:.98;margin:16px 0}
+.casal-txt h3 em{font-style:normal;color:var(--cheddar)}
+.casal-txt p{color:#e8d9d4;line-height:1.6;font-size:17px;font-weight:600;max-width:460px}
+.casal .price{color:var(--cheddar);font-size:44px;margin:26px 0}
+.casal img{width:100%;height:100%;object-fit:cover;min-height:380px}
+
+/* sobre */
+.sobre{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.sobre::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 2px,transparent 2px 34px)}
+.sobre-grid{position:relative;display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.sobre-photos{position:relative}
+.sobre-photos .a{width:82%;aspect-ratio:1/1;object-fit:cover;border-radius:34px;border:6px solid #fff;transform:rotate(-3deg)}
+.sobre-photos .b{position:absolute;right:0;bottom:-46px;width:52%;aspect-ratio:1/1;object-fit:cover;border-radius:28px;border:6px solid #fff;transform:rotate(4deg);box-shadow:var(--shadow)}
+.sobre h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(42px,6vw,74px);line-height:.96;margin-bottom:20px}
+.sobre h2 em{font-style:normal;color:var(--cheddar)}
+.sobre p{font-size:18px;line-height:1.65;font-weight:600;color:#ffe9e4;max-width:580px;margin-bottom:16px}
+.sobre-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.feat{background:rgba(0,0,0,.22);border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:20px}
+.feat strong{font-family:'Anton',sans-serif;font-weight:400;font-size:34px;display:block;color:var(--cheddar)}
+.feat span{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+
+/* avaliacoes */
+.notas{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nota-card{background:#fff;border-radius:var(--radius);padding:34px;box-shadow:0 16px 40px rgba(29,11,11,.09)}
+.nota-card .big{font-family:'Anton',sans-serif;font-size:76px;line-height:1;color:var(--red)}
+.stars{color:var(--cheddar);font-size:24px;letter-spacing:3px;margin:12px 0}
+.nota-card h4{font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.nota-card p{color:var(--muted);line-height:1.6;font-weight:600}
+.quote{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink)}
+
+/* info */
+.info{background:var(--cream)}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.info-card{background:#fff;border-radius:24px;padding:30px;box-shadow:0 14px 36px rgba(29,11,11,.08)}
+.info-card .ico{width:56px;height:56px;border-radius:18px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:26px;margin-bottom:18px}
+.info-card h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin-bottom:9px}
+.info-card p{color:var(--muted);line-height:1.6;font-weight:600;font-size:15px}
+.info-card a{color:var(--red);font-weight:900}
+.final-cta{text-align:center;padding:110px 0;background:var(--red);color:#fff;position:relative;overflow:hidden}
+.final-cta img{width:130px;height:130px;border-radius:50%;border:6px solid #fff;object-fit:cover;margin:0 auto 28px;animation:float 4.5s ease-in-out infinite}
+.final-cta h2{font-family:'Anton',sans-serif;text-transform:uppercase;font-weight:400;font-size:clamp(48px,8vw,104px);line-height:.94;margin-bottom:18px}
+.final-cta p{font-size:19px;font-weight:700;color:#ffe9e4;margin-bottom:36px}
+.final-cta .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+.foot .brand-name{color:#fff}
+.foot nav{display:flex;gap:22px;font-weight:800;text-transform:uppercase;font-size:13px;flex-wrap:wrap}
+.foot small{display:block;margin-top:26px;color:#8d7670;font-weight:600}
+
+/* sacola */
+.drawer-bg{position:fixed;inset:0;background:rgba(29,11,11,.55);backdrop-filter:blur(4px);z-index:80;opacity:0;pointer-events:none;transition:opacity .3s}
+.drawer-bg.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--paper);z-index:90;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-24px 0 60px rgba(0,0,0,.25)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;gap:14px;padding:22px;border-bottom:3px solid var(--red)}
+.drawer-head img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+.drawer-head h3{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:26px;margin-right:auto}
+.close-x{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px}
+.drawer-items{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.cart-item{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(29,11,11,.08)}
+.cart-item img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.cart-item h5{font-weight:900;font-size:15px}
+.cart-item .unit{color:var(--muted);font-weight:700;font-size:13px}
+.qty{display:flex;align-items:center;gap:10px;margin-left:auto}
+.qty button{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:16px}
+.qty strong{min-width:18px;text-align:center}
+.cart-empty{text-align:center;color:var(--muted);font-weight:800;padding:50px 10px;line-height:1.7}
+.drawer-foot{padding:22px;border-top:2px dashed rgba(227,6,19,.4);background:#fff}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:900;text-transform:uppercase}
+.total-row .price{font-size:36px}
+.drawer-foot p{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:16px;line-height:1.5}
+.drawer-foot .btn{width:100%;margin-bottom:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:var(--ink);color:#fff;font-weight:900;padding:16px 26px;border-radius:999px;z-index:120;transition:transform .4s;box-shadow:var(--shadow);white-space:nowrap}
+.toast.show{transform:translate(-50%,0)}
+.wa-float{position:fixed;right:20px;bottom:20px;z-index:70;width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:30px;box-shadow:0 16px 36px rgba(31,170,89,.45);transition:transform .25s}
+.wa-float:hover{transform:translateY(-4px) scale(1.05)}
+
+@media(max-width:980px){
+  .nav{display:none}
+  .hero-grid,.sobre-grid{grid-template-columns:1fr}
+  .hero{padding-top:126px}
+  .hero-grid{padding-bottom:84px}
+  .dest-grid,.notas{grid-template-columns:1fr}
+  .burger-grid,.list-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:repeat(2,1fr)}
+  .casal{grid-template-columns:1fr}
+  .casal img{min-height:300px;order:-1}
+  .sobre-photos{margin-bottom:56px}
+  .catbar{top:74px}
+  .search{display:none}
+}
+@media(max-width:560px){
+  .brand-name{font-size:24px}
+  .topbar .btn{display:none}
+  .hero h1{font-size:62px}
+  .hero-logo{width:92px;height:92px;top:-22px;left:-6px}
+  .fc1{right:2px;top:auto;bottom:110px}
+  .fc2{left:2px;bottom:14px}
+  .burger-card{grid-template-columns:1fr}
+  .burger-card .ph{min-height:240px}
+  .info-grid{grid-template-columns:1fr}
+  .sobre-feats{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .feat{padding:14px}
+  .feat strong{font-size:24px}
+  section{padding:70px 0}
+  .list-item img{width:86px;height:86px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#inicio">
+      <img src="assets/logo.jpg" alt="Mascote da Pacco Burger">
+      <span class="brand-name">Pacco<small>Burger Maricá</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#destaques">Destaques</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">A Pacco</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#info">Informações</a>
+    </nav>
+    <a class="btn btn-red" href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">Pedir agora</a>
+    <button class="cart-btn" id="openCart" aria-label="Abrir sacola">🛍<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge">★ Hamburgueria em Maricá</span>
+        <h1>A fome bateu?<br><span class="outline">Pede um</span><br>Pacco</h1>
+        <p class="hero-sub">A melhor parte do seu dia tem smash selado na chapa, cheddar derretendo, bacon crocante e molho feito na casa. Direto de Itapeba para a sua mesa.</p>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="#cardapio">Ver o cardápio</a>
+          <a class="btn btn-dark" href="https://wa.me/5521984222983" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+        <div class="hero-info">
+          <span class="chip"><span class="star">★</span> 4,9 com 66 avaliações</span>
+          <span class="chip">Quarta a domingo das 18h à meia noite</span>
+          <span class="chip">Itapeba em Maricá</span>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img class="hero-logo" src="assets/logo.jpg" alt="Mascote de bigode da Pacco">
+        <img class="main" src="assets/combo-casal.jpg" alt="Burgers e batatas da Pacco Burger sobre mesa de madeira">
+        <div class="float-card fc1"><small>Mais pedido</small><strong>Prime Cheddar</strong></div>
+        <div class="float-card fc2"><small>Combo casal</small><strong>Batata grátis</strong></div>
+      </div>
+    </div>
+    <div class="checker"></div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <section class="destaques" id="destaques">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">Os queridinhos</span>
+          <h2>Destaques<br>da <em>casa</em></h2>
+        </div>
+        <p>Os burgers que o pessoal mais pede e recomenda. Smash de 80g, brioche amanteigado e aquele cheddar que escorre sem pedir licença.</p>
+      </div>
+      <div class="dest-grid" id="destGrid"></div>
+    </div>
+  </section>
+
+  <section id="cardapio" style="padding-top:40px">
+    <div class="wrap">
+      <div class="sec-head reveal" style="margin-bottom:10px">
+        <div>
+          <span class="kicker">Cardápio completo</span>
+          <h2>Escolhe o<br>seu <em>Pacco</em></h2>
+        </div>
+        <p>Monte sua sacola aqui e finalize pelo WhatsApp, ou peça direto na plataforma da loja. Preços e fotos reais do cardápio oficial.</p>
+      </div>
+    </div>
+    <div class="catbar">
+      <div class="wrap catbar-in" id="catbar"></div>
+    </div>
+    <div class="wrap" id="menuRoot"></div>
+    <div class="wrap"><p class="empty" id="emptyMsg">Nada por aqui com esse nome. Tenta outro item do cardápio.</p></div>
+
+    <div class="casal reveal">
+      <div class="casal-txt">
+        <span class="kicker">Para comer a dois</span>
+        <h3>Combo casal com <em>batata grátis</em></h3>
+        <p>Dois Fresh Salad completos, duas bebidas geladas e duas batatas fritas crocantes por conta da casa. O melhor custo benefício para matar a fome em dupla.</p>
+        <div class="price">R$ 95,40</div>
+        <button class="btn btn-red" data-add="combo-casal">Adicionar à sacola</button>
+      </div>
+      <img src="assets/combo-casal.jpg" alt="Combo casal da Pacco com burgers batatas e bebidas">
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <div class="wrap sobre-grid">
+      <div class="sobre-photos reveal">
+        <img class="a" src="assets/batata-crocante.jpg" alt="Batata frita crocante na embalagem da Pacco">
+        <img class="b" src="assets/double-crunch.jpg" alt="Burger Double Crunch com Catupiry e farofa de bacon">
+      </div>
+      <div class="reveal">
+        <span class="kicker" style="background:#fff;color:var(--red)">A Pacco</span>
+        <h2>Smash de verdade, <em>sabor sem freio</em></h2>
+        <p>A Pacco nasceu em Maricá com uma missão simples e deliciosa. Entregar hambúrguer artesanal com muita qualidade, do smash selado na chapa com a crostinha perfeita ao molho preparado na própria casa.</p>
+        <p>Maionese defumada artesanal, ranch cremoso, creme de cheddar quentinho e farofa de bacon defumado bem crocante. É o básico muito bem feito e o exagero na medida certa, no mesmo cardápio.</p>
+        <div class="sobre-feats">
+          <div class="feat"><strong>80g</strong><span>Cada smash</span></div>
+          <div class="feat"><strong>17</strong><span>Itens no cardápio</span></div>
+          <div class="feat"><strong>4,9</strong><span>Nota dos clientes</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">Quem provou, aprovou</span>
+          <h2>Avaliações<br>de <em>verdade</em></h2>
+        </div>
+        <p>Nota máxima no Google e quase nota máxima na plataforma de pedidos. Quem pede uma vez, volta para pedir de novo.</p>
+      </div>
+      <div class="notas">
+        <article class="nota-card reveal">
+          <div class="big">5,0</div>
+          <div class="stars">★★★★★</div>
+          <h4>No Google</h4>
+          <p>Nota máxima nas avaliações públicas da Pacco Burger.</p>
+        </article>
+        <article class="nota-card reveal">
+          <div class="big">4,9</div>
+          <div class="stars">★★★★★</div>
+          <h4>Na plataforma</h4>
+          <p>66 avaliações de clientes que já pediram pelo cardápio oficial.</p>
+        </article>
+        <article class="nota-card reveal">
+          <div class="stars" style="margin-top:6px">★★★★★</div>
+          <p class="quote">“Carne suculenta e saborosa. Vou pedir mais vezes com toda a certeza, amei muito.”</p>
+          <h4 style="margin-top:18px">Jhulia Souza</h4>
+          <p>Avaliação pública no Google</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="info" id="info">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="kicker">Antes de pedir</span>
+          <h2>Informações<br>da <em>loja</em></h2>
+        </div>
+        <p>Tudo o que você precisa saber para pedir sem enrolação, direto dos canais oficiais da Pacco.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card reveal">
+          <div class="ico">◷</div>
+          <h4>Horário</h4>
+          <p>Quarta a domingo, das 18h à meia noite.<br>Segunda e terça a chapa descansa.</p>
+        </article>
+        <article class="info-card reveal">
+          <div class="ico">⌖</div>
+          <h4>Onde fica</h4>
+          <p>Rodovia Amaral Peixoto, Itapeba, Maricá no Rio de Janeiro.</p>
+        </article>
+        <article class="info-card reveal">
+          <div class="ico">✆</div>
+          <h4>Pedidos</h4>
+          <p>WhatsApp <a href="https://wa.me/5521984222983" target="_blank" rel="noopener">(21) 98422 2983</a><br>ou pela <a href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">plataforma oficial</a>.</p>
+        </article>
+        <article class="info-card reveal">
+          <div class="ico">▣</div>
+          <h4>Pagamento</h4>
+          <p>Pix, dinheiro e cartões de crédito e débito, conforme a plataforma da loja.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="final-cta">
+    <div class="wrap">
+      <img src="assets/logo.jpg" alt="Mascote da Pacco Burger">
+      <h2>A melhor parte<br>do seu dia</h2>
+      <p>A fome bateu? Então já sabe o que fazer.</p>
+      <div class="row">
+        <a class="btn btn-white" href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">Fazer meu pedido</a>
+        <a class="btn btn-dark" href="https://www.instagram.com/pacco.burger" target="_blank" rel="noopener">Ver o Instagram</a>
+        <a class="btn btn-outline" style="border-color:#fff;color:#fff" href="https://g.page/r/CVRukhIRDht8EBM/review" target="_blank" rel="noopener">Avaliar no Google</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#inicio">
+        <img src="assets/logo.jpg" alt="Mascote da Pacco Burger">
+        <span class="brand-name">Pacco<small style="color:#cdb9b3">Burger Maricá</small></span>
+      </a>
+      <nav>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#sobre">A Pacco</a>
+        <a href="https://www.instagram.com/pacco.burger" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/5521984222983" target="_blank" rel="noopener">WhatsApp</a>
+      </nav>
+    </div>
+    <small>Pacco Burger em Itapeba, Maricá. Quarta a domingo das 18h à meia noite. A melhor parte do seu dia.</small>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5521984222983" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">✆</a>
+
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Sua sacola">
+  <div class="drawer-head">
+    <img src="assets/logo.jpg" alt="Mascote da Pacco">
+    <h3>Sua sacola</h3>
+    <button class="close-x" id="closeCart" aria-label="Fechar sacola">✕</button>
+  </div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Total</span><span class="price" id="cartTotal">R$ 0,00</span></div>
+    <p>A entrega é calculada pela loja conforme o seu endereço. Finalize pelo WhatsApp ou peça direto na plataforma oficial.</p>
+    <button class="btn btn-red" id="finishWa">Finalizar no WhatsApp</button>
+    <a class="btn btn-outline" href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">Pedir na plataforma</a>
+  </div>
+</aside>
+<div class="toast" id="toast">Item adicionado à sacola</div>
+
+<script>
+const ITEMS = [
+ {id:"combinho",cat:"combos",name:"Combinho",price:45.70,tag:"Mais pedido",img:"assets/combinho.jpg",desc:"Um Burger Basic, uma porção de batata e uma bebida bem gelada. Aquele combinho individual no precinho para você matar sua fome."},
+ {id:"combo-casal",cat:"combos",name:"Combo Casal com Batata Grátis",price:95.40,tag:"Mais pedido",img:"assets/combo-casal.jpg",desc:"Dois Fresh Salad completos e duas bebidas geladas, e você ainda ganha duas batatas fritas crocantes grátis. O melhor custo benefício para comer a dois."},
+ {id:"combo-viciados",cat:"combos",name:"Combo Viciados em Cheddar e Bacon",price:59.80,tag:"Recomendado",img:"assets/combo-viciados.jpg",desc:"Um Prime Cheddar com uma Batata Especial de aproximadamente 250g, coberta com creme de cheddar e farofa de bacon defumado crocante."},
+ {id:"basic",cat:"burgers",name:"Basic",price:25.90,tag:"Mais pedido",img:"assets/basic.jpg",desc:"O básico bem feito. Burger smash de 80g selado na chapa com aquela crostinha perfeita, duas fatias de cheddar derretido e maionese defumada artesanal no brioche macio selado na manteiga."},
+ {id:"prime-cheddar",cat:"burgers",name:"Prime Cheddar",price:37.90,tag:"Mais pedido",img:"assets/prime-cheddar.jpg",desc:"Muito cheddar e crocância. Dois burgers smash de 80g, fatias de cheddar, creme de queijo cheddar quentinho e uma generosa farofa de bacon defumado bem crocante no pão brioche."},
+ {id:"double-crunch",cat:"burgers",name:"Double Crunch",price:38.90,tag:"Recomendado",img:"assets/double-crunch.jpg",desc:"Dois burgers smash de 80g, cheddar derretido, o legítimo Catupiry Original cremoso e uma camada generosa de farofa de bacon defumado bem crocante no brioche amanteigado. Suculência e crocância juntas."},
+ {id:"classic-bacon",cat:"burgers",name:"Classic Bacon",price:39.90,tag:"Recomendado",img:"assets/classic-bacon.jpg",desc:"O queridinho dos viciados em bacon. Dois burgers smash de 80g, duplo cheddar derretido, tiras de bacon crocante e maionese defumada artesanal no brioche amanteigado."},
+ {id:"fresh-salad",cat:"burgers",name:"Fresh Salad",price:27.90,tag:"",img:"assets/fresh-salad.jpg",desc:"Para quem busca um hambúrguer leve e muito saboroso. Burger smash de 80g, cheddar derretido, alface americana picadinha, tomate, cebola roxa e molho ranch artesanal no brioche selado."},
+ {id:"batata-crocante",cat:"acompanhamentos",name:"Batata Frita Crocante",price:15.90,tag:"Recomendado",img:"assets/batata-crocante.jpg",desc:"O acompanhamento perfeito para o seu burger. Porção individual de aproximadamente 150g, bem quentinha, sequinha e crocante por fora."},
+ {id:"batata-especial",cat:"acompanhamentos",name:"Batata Especial Cheddar e Bacon",price:29.90,tag:"",img:"assets/batata-especial.jpg",desc:"Porção generosa de aproximadamente 300g de batata frita crocante, turbinada com bastante creme de cheddar quentinho e farofa de bacon crocante. Perfeita para dividir ou comer tudo sozinho."},
+ {id:"coca",cat:"bebidas",name:"Coca Cola 350ml",price:9.90,tag:"Mais pedido",img:"assets/coca.jpg",desc:"Coca geladinha para acompanhar o seu Pacco."},
+ {id:"coca-zero",cat:"bebidas",name:"Coca Cola Zero 350ml",price:9.90,tag:"",img:"assets/coca-zero.jpg",desc:"Coca Zero geladinha para acompanhar o seu Pacco."},
+ {id:"guarana",cat:"bebidas",name:"Guaraná 350ml",price:9.90,tag:"",img:"assets/guarana.jpg",desc:"Guaraná geladinho para acompanhar o seu Pacco."},
+ {id:"guarana-zero",cat:"bebidas",name:"Guaraná Zero 350ml",price:9.90,tag:"",img:"assets/guarana-zero.jpg",desc:"Guaraná Zero geladinho para acompanhar o seu Pacco."},
+ {id:"molho-ranch",cat:"molhos",name:"Molho Ranch",price:3.90,tag:"",img:"assets/molho-ranch.jpg",desc:"Extremamente cremoso e perfeito para qualquer burger."},
+ {id:"maionese-defumada",cat:"molhos",name:"Maionese Defumada Artesanal",price:3.90,tag:"Recomendado",img:"assets/maionese-defumada.jpg",desc:"Sabor defumado que combina perfeitamente com qualquer tipo de burger."},
+ {id:"creme-cheddar",cat:"molhos",name:"Creme de Cheddar",price:3.90,tag:"",img:"assets/creme-cheddar.jpg",desc:"Nosso delicioso creme de cheddar feito na casa. Extremamente cremoso e saboroso."}
+];
+const CATS = [
+ {id:"combos",title:"Combos",em:"para a fome grande",sub:"Pra quem tá com fome de verdade",type:"burger"},
+ {id:"burgers",title:"Burgers",em:"clássicos da casa",sub:"Smash de 80g no brioche amanteigado",type:"burger"},
+ {id:"acompanhamentos",title:"Acompanhamentos",em:"crocantes",sub:"Para deixar seu lanche ainda mais completo",type:"list"},
+ {id:"bebidas",title:"Bebidas",em:"bem geladas",sub:"Não dá para comer no seco",type:"list"},
+ {id:"molhos",title:"Molhos",em:"exclusivos",sub:"Sabores exclusivos da Pacco",type:"list"}
+];
+const money = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const byId = id => ITEMS.find(i=>i.id===id);
+
+/* letreiro */
+const words=["Smash na chapa","Cheddar derretendo","Bacon crocante","Molho da casa","Batata grátis no combo casal","A melhor parte do seu dia"];
+document.getElementById("marquee").innerHTML = [...words,...words].map(w=>`<span>${w}</span><span class="dot">★</span>`).join("");
+
+/* destaques */
+document.getElementById("destGrid").innerHTML = ["prime-cheddar","double-crunch","classic-bacon"].map(id=>{
+  const i=byId(id);
+  return `<article class="dest-card reveal">
+    <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="lazy">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
+    <div class="dest-body"><h3>${i.name}</h3><p>${i.desc}</p>
+    <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
+  </article>`;
+}).join("");
+
+/* categorias e busca */
+document.getElementById("catbar").innerHTML =
+  CATS.map((c,ix)=>`<button class="cat-pill${ix===0?" active":""}" data-cat="${c.id}">${c.title}</button>`).join("") +
+  `<label class="search">⌕<input id="searchInput" type="search" placeholder="Buscar no cardápio"></label>`;
+
+/* cardapio */
+document.getElementById("menuRoot").innerHTML = CATS.map(c=>{
+  const items=ITEMS.filter(i=>i.cat===c.id);
+  const cards=items.map(i=> c.type==="burger"
+    ? `<article class="burger-card reveal" data-name="${i.name.toLowerCase()}">
+        <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="lazy">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
+        <div class="burger-body"><h4>${i.name}</h4><p>${i.desc}</p>
+        <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
+      </article>`
+    : `<article class="list-item reveal" data-name="${i.name.toLowerCase()}">
+        <img src="${i.img}" alt="${i.name} da Pacco Burger" loading="lazy">
+        <div><h4>${i.name}</h4><p>${i.desc}</p>
+        <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
+      </article>`).join("");
+  return `<div class="menu-cat" id="cat-${c.id}">
+    <div class="menu-cat-head reveal"><h3>${c.title} <em>${c.em}</em></h3><p>${c.sub}</p></div>
+    <div class="${c.type==="burger"?"burger-grid":"list-grid"}">${cards}</div>
+  </div>`;
+}).join("");
+
+document.querySelectorAll(".cat-pill").forEach(p=>p.addEventListener("click",()=>{
+  document.querySelectorAll(".cat-pill").forEach(x=>x.classList.remove("active"));
+  p.classList.add("active");
+  document.getElementById("cat-"+p.dataset.cat).scrollIntoView({behavior:"smooth",block:"start"});
+}));
+document.getElementById("searchInput").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase(); let visible=0;
+  document.querySelectorAll("[data-name]").forEach(card=>{
+    const show=!q||card.dataset.name.includes(q);
+    card.style.display=show?"":"none"; if(show)visible++;
+  });
+  document.querySelectorAll(".menu-cat").forEach(sec=>{
+    const any=[...sec.querySelectorAll("[data-name]")].some(c=>c.style.display!=="none");
+    sec.style.display=any?"":"none";
+  });
+  document.getElementById("emptyMsg").style.display=visible?"none":"block";
+});
+
+/* sacola */
+const cart=new Map();
+const drawer=document.getElementById("drawer"), bg=document.getElementById("drawerBg"), toast=document.getElementById("toast");
+let toastTimer;
+function showToast(msg){
+  toast.textContent=msg; toast.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove("show"),2200);
+}
+function renderCart(){
+  const box=document.getElementById("cartItems");
+  let count=0,total=0;
+  if(!cart.size){
+    box.innerHTML=`<div class="cart-empty">Sua sacola está vazia.<br>A fome bateu? Escolhe um Pacco no cardápio.</div>`;
+  }else{
+    box.innerHTML=[...cart.entries()].map(([id,q])=>{
+      const i=byId(id); count+=q; total+=q*i.price;
+      return `<div class="cart-item"><img src="${i.img}" alt="${i.name}">
+        <div><h5>${i.name}</h5><span class="unit">${money(i.price)} cada</span></div>
+        <div class="qty"><button data-dec="${id}" aria-label="Diminuir">−</button><strong>${q}</strong><button data-inc="${id}" aria-label="Aumentar">+</button></div>
+      </div>`;
+    }).join("");
+  }
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("cartTotal").textContent=money(total);
+}
+function addToCart(id){
+  cart.set(id,(cart.get(id)||0)+1); renderCart();
+  showToast(byId(id).name+" entrou na sacola");
+}
+document.addEventListener("click",e=>{
+  const add=e.target.closest("[data-add]"), inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
+  if(add)addToCart(add.dataset.add);
+  if(inc){cart.set(inc.dataset.inc,cart.get(inc.dataset.inc)+1);renderCart();}
+  if(dec){
+    const id=dec.dataset.dec, q=cart.get(id)-1;
+    if(q<=0)cart.delete(id); else cart.set(id,q);
+    renderCart();
+  }
+});
+function openDrawer(){drawer.classList.add("open");bg.classList.add("open");}
+function closeDrawer(){drawer.classList.remove("open");bg.classList.remove("open");}
+document.getElementById("openCart").addEventListener("click",openDrawer);
+document.getElementById("closeCart").addEventListener("click",closeDrawer);
+bg.addEventListener("click",closeDrawer);
+document.getElementById("finishWa").addEventListener("click",()=>{
+  if(!cart.size){showToast("Escolhe um item primeiro");return;}
+  let total=0;
+  const lines=[...cart.entries()].map(([id,q])=>{
+    const i=byId(id); total+=q*i.price;
+    return q+"x "+i.name+" ("+money(q*i.price)+")";
+  });
+  const msg="Olá, Pacco! Quero fazer um pedido pelo site.\n\n"+lines.join("\n")+"\n\nTotal dos itens "+money(total)+"\nPode me passar a entrega e o prazo?";
+  window.open("https://wa.me/5521984222983?text="+encodeURIComponent(msg),"_blank");
+});
+renderCart();
+
+/* animacoes de rolagem */
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(en=>{ if(en.isIntersecting)en.target.classList.add("in"); else en.target.classList.remove("in"); });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
