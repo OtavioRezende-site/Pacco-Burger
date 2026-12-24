@@ -524,7 +524,7 @@ document.getElementById("marquee").innerHTML = [...words,...words].map(w=>`<span
 document.getElementById("destGrid").innerHTML = ["prime-cheddar","double-crunch","classic-bacon"].map(id=>{
   const i=byId(id);
   return `<article class="dest-card reveal">
-    <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" decoding="async">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
+    <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" fetchpriority="low" decoding="async">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
     <div class="dest-body"><h3>${i.name}</h3><p>${i.desc}</p>
     <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
   </article>`;
@@ -540,12 +540,12 @@ document.getElementById("menuRoot").innerHTML = CATS.map(c=>{
   const items=ITEMS.filter(i=>i.cat===c.id);
   const cards=items.map(i=> c.type==="burger"
     ? `<article class="burger-card reveal" data-name="${i.name.toLowerCase()}">
-        <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" decoding="async">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
+        <div class="ph"><img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" fetchpriority="low" decoding="async">${i.tag?`<span class="tag">${i.tag}</span>`:""}</div>
         <div class="burger-body"><h4>${i.name}</h4><p>${i.desc}</p>
         <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
       </article>`
     : `<article class="list-item reveal" data-name="${i.name.toLowerCase()}">
-        <img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" decoding="async">
+        <img src="${i.img}" alt="${i.name} da Pacco Burger" loading="eager" fetchpriority="low" decoding="async">
         <div><h4>${i.name}</h4><p>${i.desc}</p>
         <div class="price-row"><span class="price">${money(i.price)}</span><button class="add-btn" data-add="${i.id}">Adicionar +</button></div></div>
       </article>`).join("");
