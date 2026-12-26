@@ -222,16 +222,16 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 .qty button{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:16px}
 .qty strong{min-width:18px;text-align:center}
 .cart-empty{text-align:center;color:var(--muted);font-weight:800;padding:50px 10px;line-height:1.7}
-.recs{padding:6px 2px 0;border-top:2px dashed rgba(227,6,19,.35)}
-.recs h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:17px;margin-bottom:2px}
-.recs p{color:var(--muted);font-size:12px;font-weight:700;margin-bottom:10px}
-.rec-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.recs{padding:10px 22px 12px;border-top:2px dashed rgba(227,6,19,.35);background:#fff}
+.recs h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:15px;margin-bottom:8px}
+.recs p{display:none}
+.rec-row{display:flex;gap:8px}
 .rec-row::-webkit-scrollbar{display:none}
-.rec-card{flex:0 0 106px;background:#fff;border-radius:16px;padding:8px;text-align:left;box-shadow:0 8px 22px rgba(29,11,11,.08)}
-.rec-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;margin-bottom:6px}
-.rec-card h5{font-size:12px;font-weight:900;line-height:1.2;min-height:29px}
-.rec-card .rec-price{color:var(--red);font-family:'Anton',sans-serif;font-size:15px;display:block;margin:3px 0 6px}
-.rec-add{width:100%;background:var(--ink);color:#fff;border-radius:999px;padding:7px 4px;font-weight:900;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.rec-card{flex:1;background:var(--paper);border-radius:14px;padding:7px;min-width:0;text-align:left;box-shadow:0 8px 22px rgba(29,11,11,.08)}
+.rec-card img{width:100%;height:52px;object-fit:cover;border-radius:9px;margin-bottom:5px}
+.rec-card h5{font-size:11px;font-weight:900;line-height:1.15;min-height:26px}
+.rec-card .rec-price{color:var(--red);font-family:'Anton',sans-serif;font-size:14px;display:block;margin:2px 0 5px}
+.rec-add{width:100%;background:var(--ink);color:#fff;border-radius:999px;padding:6px 2px;font-weight:900;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
 .drawer-foot{padding:22px;border-top:2px dashed rgba(227,6,19,.4);background:#fff}
 .total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:900;text-transform:uppercase}
 .total-row .price{font-size:36px}
@@ -506,11 +506,11 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
     <button class="close-x" id="closeCart" aria-label="Fechar sacola">✕</button>
   </div>
   <div class="drawer-items" id="cartItems"></div>
+  <div class="recs" id="recs"></div>
   <div class="drawer-foot">
     <div class="total-row"><span>Total</span><span class="price" id="cartTotal">R$ 0,00</span></div>
     <p>A entrega é calculada pela loja conforme o seu endereço. Finalize o pedido pelo WhatsApp.</p>
     <button class="btn btn-red" id="finishWa">Enviar pedido</button>
-    <button class="clear-cart" id="clearCart">Esvaziar sacola</button>
   </div>
 </aside>
 <div class="confirm-bg" id="confirmBg" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
@@ -635,7 +635,7 @@ function renderCart(){
       </div>`;
     }).join("");
   }
-  box.insertAdjacentHTML("beforeend",recsHTML());
+  document.getElementById("recs").outerHTML=recsHTML()||'<div class="recs" id="recs" style="display:none"></div>';
   document.getElementById("cartCount").textContent=count;
   document.getElementById("cartTotal").textContent=money(total);
 }
@@ -665,7 +665,7 @@ function recsHTML(){
   }
   const shown=picks.slice(0,3);
   if(!shown.length)return "";
-  return `<div class="recs"><h4>${title}</h4><p>${sub}</p><div class="rec-row">`+shown.map(id=>{
+  return `<div class="recs" id="recs"><h4>${title}</h4><p>${sub}</p><div class="rec-row">`+shown.map(id=>{
     const i=byId(id);
     return `<article class="rec-card"><img src="${i.img}" alt="${i.name} da Pacco Burger"><h5>${i.name}</h5><span class="rec-price">${money(i.price)}</span><button class="rec-add" data-add="${i.id}">Adicionar +</button></article>`;
   }).join("")+"</div></div>";
@@ -718,11 +718,6 @@ document.addEventListener("click",e=>{
     if(q<=0)askRemove(id);
     else{cart.set(id,q);renderCart();}
   }
-});
-document.getElementById("clearCart").addEventListener("click",()=>{
-  if(!cart.size){showToast("Sua sacola já está vazia");return;}
-  askConfirm({title:"Esvaziar a sacola?",text:"Todos os itens vão sair da sua sacola.",yesLabel:"Esvaziar",
-    action:()=>{cart.clear();renderCart();}});
 });
 function openDrawer(){drawer.classList.add("open");bg.classList.add("open");document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";}
 function closeDrawer(){drawer.classList.remove("open");bg.classList.remove("open");document.documentElement.style.overflow="";document.body.style.overflow="";}
