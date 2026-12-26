@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="A melhor parte do seu dia. A fome bateu? Pede um Pacco.">
 <meta name="twitter:image" content="https://otaviorezende-site.github.io/Pacco-Burger/assets/prime-cheddar.jpg">
 <link rel="icon" href="assets/logo.webp">
-<link rel="preload" as="image" href="assets/combo-casal.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/prime-cheddar.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet">
@@ -56,12 +56,13 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .cart-count{position:absolute;top:-4px;right:-4px;background:var(--cheddar);color:var(--ink);font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
 
 /* hero */
-.hero{position:relative;padding:150px 0 0;background:var(--red);color:#fff;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 34px),
-  repeating-linear-gradient(-45deg,rgba(0,0,0,.10) 0 2px,transparent 2px 34px)}
-.hero::after{content:"PACCO PACCO PACCO";position:absolute;bottom:26px;left:-10px;font-family:'Anton',sans-serif;font-size:clamp(90px,17vw,240px);line-height:.8;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding-bottom:110px}
+.hero{position:relative;padding:150px 0 0;background:var(--red);color:#fff;overflow:hidden;min-height:100svh;display:flex;flex-direction:column}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  linear-gradient(90deg,rgba(160,0,6,.88) 0%,rgba(196,0,8,.72) 42%,rgba(196,0,8,.18) 72%,rgba(120,0,4,.30) 100%),
+  linear-gradient(0deg,rgba(120,0,4,.55),transparent 45%)}
+.hero::after{content:"PACCO PACCO PACCO";position:absolute;z-index:1;bottom:26px;left:-10px;font-family:'Anton',sans-serif;font-size:clamp(90px,17vw,240px);line-height:.8;color:rgba(255,255,255,.08);white-space:nowrap;pointer-events:none}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,720px);gap:44px;align-items:center;flex:1;padding-bottom:120px}
 .hero-badge{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--red);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:12px;padding:9px 16px;border-radius:999px;transform:rotate(-2deg)}
 .hero h1{font-family:'Anton',sans-serif;text-transform:uppercase;font-size:clamp(58px,8.4vw,118px);line-height:.92;margin:24px 0 8px;text-shadow:0 8px 0 rgba(0,0,0,.16)}
 .hero h1 .outline{color:transparent;-webkit-text-stroke:3px #fff}
@@ -229,6 +230,8 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
   .nav{display:none}
   .hero-grid,.sobre-grid{grid-template-columns:1fr}
   .hero{padding-top:126px}
+  .hero::before{background:linear-gradient(0deg,rgba(140,0,5,.92) 8%,rgba(196,0,8,.62) 52%,rgba(196,0,8,.28) 100%)}
+  .hero-video{object-position:center 30%}
   .hero-grid{padding-bottom:84px}
   .dest-grid,.notas{grid-template-columns:1fr}
   .burger-grid,.list-grid{grid-template-columns:1fr}
@@ -281,6 +284,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 
 <main id="inicio">
   <div class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/prime-cheddar.webp" aria-hidden="true"><source src="assets/pacco-hero.mp4" type="video/mp4"></video>
     <div class="wrap hero-grid">
       <div>
         <span class="hero-badge">★ Hamburgueria em Maricá</span>
@@ -295,12 +299,6 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
           <span class="chip">Quarta a domingo das 18h à meia noite</span>
           <span class="chip">Itapeba em Maricá</span>
         </div>
-      </div>
-      <div class="hero-media">
-        <img class="hero-logo" src="assets/logo.webp" alt="Mascote de bigode da Pacco">
-        <img class="main" fetchpriority="high" decoding="async" src="assets/combo-casal.webp" alt="Burgers e batatas da Pacco Burger sobre mesa de madeira">
-        <div class="float-card fc1"><small>Mais pedido</small><strong>Prime Cheddar</strong></div>
-        <div class="float-card fc2"><small>Combo casal</small><strong>Batata grátis</strong></div>
       </div>
     </div>
     <div class="checker"></div>
