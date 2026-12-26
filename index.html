@@ -52,7 +52,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .btn-white{background:#fff;color:var(--red)}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-outline{border:3px solid var(--ink);color:var(--ink);background:transparent}
-.cart-btn{position:relative;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:21px;flex:none}
+.cart-btn{position:relative;width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;overflow:visible}
+.cart-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2.5px solid var(--ink)}
 .cart-count{position:absolute;top:-4px;right:-4px;background:var(--cheddar);color:var(--ink);font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
 
 /* hero */
@@ -279,7 +280,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
       <a href="#info">Informações</a>
     </nav>
     <a class="btn btn-red" href="#cardapio">Pedir agora</a>
-    <button class="cart-btn" id="openCart" aria-label="Abrir sacola">🛍<span class="cart-count" id="cartCount">0</span></button>
+    <button class="cart-btn" id="openCart" aria-label="Abrir sacola"><img src="assets/sacola-pacco.webp" alt="Embalagem da Pacco"><span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
