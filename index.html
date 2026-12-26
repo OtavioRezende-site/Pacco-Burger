@@ -330,6 +330,22 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 .drawer-foot .btn{margin-bottom:0;padding:16px;font-size:15px}
 @media(max-width:560px){.drawer{width:100vw}.cart-item{grid-template-columns:64px 1fr auto}.cart-item img{width:64px;height:64px}}
 @media(min-width:561px){.cart-item img{width:68px;height:68px}}
+
+/* dados do pedido na sacola */
+.drawer-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff8f1}
+.drawer-scroll .drawer-items{overflow:visible;flex:none;min-height:0}
+.checkout{padding:18px 20px 20px}
+.checkout h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:17px;margin-bottom:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:900;font-size:13px;margin-bottom:7px}
+.field input,.field textarea{width:100%;border:1.5px solid #f0ddd2;border-radius:14px;padding:12px 14px;font:inherit;font-size:14.5px;font-weight:600;background:#fff;color:var(--ink);resize:none}
+.field input:focus,.field textarea:focus{outline:2px solid rgba(227,6,19,.35);border-color:var(--red)}
+.field.erro input,.field.erro .chips{border-color:var(--red);box-shadow:0 0 0 2px rgba(227,6,19,.25)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;border-radius:14px}
+.chip{border:1.5px solid #f0ddd2;background:#fff;border-radius:999px;padding:10px 16px;font-weight:900;font-size:13.5px;color:var(--ink);transition:.2s}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+#trocoWrap{display:none}
+#trocoWrap.on{display:block}
 </style>
 </head>
 <body>
@@ -546,10 +562,41 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
     <h3>Sua sacola</h3>
     <button class="close-x" id="closeCart" aria-label="Fechar sacola">✕</button>
   </div>
+  <div class="drawer-scroll" id="drawerScroll">
   <div class="drawer-items" id="cartItems"></div>
+  <div class="checkout" id="checkout">
+    <h4>Dados do pedido</h4>
+    <div class="field" id="fNome"><label for="nomeCliente">Seu nome</label>
+      <input id="nomeCliente" type="text" placeholder="Como a loja te chama" autocomplete="name"></div>
+    <div class="field"><label>Entrega ou retirada</label>
+      <div class="chips" id="tipoPedido">
+        <button type="button" class="chip on" data-tipo="Entrega">Entrega</button>
+        <button type="button" class="chip" data-tipo="Retirada na loja">Retirada na loja</button>
+      </div></div>
+    <div class="field" id="fEndereco"><label for="endereco">Endereço de entrega</label>
+      <input id="endereco" type="text" placeholder="Rua, número e bairro" autocomplete="street-address"></div>
+    <div class="field" id="fComplemento"><label for="complemento">Complemento e referência</label>
+      <input id="complemento" type="text" placeholder="Casa, apto, ponto de referência"></div>
+    <div class="field" id="fPagamento"><label>Forma de pagamento</label>
+      <div class="chips" id="pagamento">
+        <button type="button" class="chip" data-pay="Pix">Pix</button>
+        <button type="button" class="chip" data-pay="Cartão na entrega">Cartão na entrega</button>
+        <button type="button" class="chip" data-pay="Dinheiro">Dinheiro</button>
+      </div></div>
+    <div class="field" id="trocoWrap"><label for="troco">Precisa de troco? Troco para quanto</label>
+      <input id="troco" type="text" inputmode="decimal" placeholder="Ex. troco para R$ 100, ou deixe vazio se não precisa"></div>
+    <div class="field"><label>Ponto da carne</label>
+      <div class="chips" id="ponto">
+        <button type="button" class="chip" data-ponto="Mal passada">Mal passada</button>
+        <button type="button" class="chip" data-ponto="Ao ponto">Ao ponto</button>
+        <button type="button" class="chip" data-ponto="Bem passada">Bem passada</button>
+      </div></div>
+    <div class="field"><label for="obs">Observação</label>
+      <textarea id="obs" rows="2" placeholder="Ex. sem cebola, sem picles, capricha no cheddar"></textarea></div>
+  </div>
+  </div>
   <div class="recs" id="recs"></div>
   <div class="drawer-foot">
-    <textarea class="obs" id="obs" rows="1" placeholder="Alguma observação? Ex. sem cebola, ponto da carne"></textarea>
     <div class="total-row"><span>Total dos itens</span><span class="price" id="cartTotal">R$ 0,00</span></div>
     <p>Entrega calculada pela loja conforme o seu endereço.</p>
     <button class="btn btn-red" id="finishWa">Enviar pedido</button>
@@ -768,8 +815,50 @@ function closeDrawer(){drawer.classList.remove("open");bg.classList.remove("open
 document.getElementById("openCart").addEventListener("click",openDrawer);
 document.getElementById("closeCart").addEventListener("click",closeDrawer);
 bg.addEventListener("click",closeDrawer);
+
+/* dados do pedido, pagamento, troco e ponto da carne */
+let pagamento="", pontoCarne="", tipoPedido="Entrega";
+document.querySelectorAll("#pagamento .chip").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll("#pagamento .chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); pagamento=c.dataset.pay;
+  document.getElementById("fPagamento").classList.remove("erro");
+  document.getElementById("trocoWrap").classList.toggle("on",pagamento==="Dinheiro");
+}));
+document.querySelectorAll("#ponto .chip").forEach(c=>c.addEventListener("click",()=>{
+  const ja=c.classList.contains("on");
+  document.querySelectorAll("#ponto .chip").forEach(x=>x.classList.remove("on"));
+  pontoCarne=ja?"":c.dataset.ponto;
+  if(!ja)c.classList.add("on");
+}));
+document.querySelectorAll("#tipoPedido .chip").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll("#tipoPedido .chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on"); tipoPedido=c.dataset.tipo;
+  const entrega=tipoPedido==="Entrega";
+  document.getElementById("fEndereco").style.display=entrega?"":"none";
+  document.getElementById("fComplemento").style.display=entrega?"":"none";
+}));
+document.getElementById("nomeCliente").addEventListener("input",e=>{
+  if(e.target.value.trim())document.getElementById("fNome").classList.remove("erro");
+});
+document.getElementById("endereco").addEventListener("input",e=>{
+  if(e.target.value.trim())document.getElementById("fEndereco").classList.remove("erro");
+});
+function validarPedido(){
+  const endereco=document.getElementById("endereco").value.trim();
+  const nome=document.getElementById("nomeCliente").value.trim();
+  let ok=true, primeiro=null;
+  if(!nome){document.getElementById("fNome").classList.add("erro");ok=false;primeiro=document.getElementById("fNome");}
+  if(tipoPedido==="Entrega"&&!endereco){document.getElementById("fEndereco").classList.add("erro");ok=false;primeiro=primeiro||document.getElementById("fEndereco");}
+  if(!pagamento){document.getElementById("fPagamento").classList.add("erro");ok=false;primeiro=primeiro||document.getElementById("fPagamento");}
+  if(!ok){
+    showToast(!nome?"Falta o seu nome":(tipoPedido==="Entrega"&&!endereco)?"Falta o endereço de entrega":"Falta a forma de pagamento");
+    primeiro.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+  return ok;
+}
 document.getElementById("finishWa").addEventListener("click",()=>{
   if(!cart.size){showToast("Escolhe um item primeiro");return;}
+  if(!validarPedido())return;
   let totalCheck=0,countCheck=0;
   cart.forEach((q,id)=>{totalCheck+=q*byId(id).price;countCheck+=q;});
   askConfirm({title:"Enviar o pedido?",text:countCheck+(countCheck>1?" itens":" item")+" no total de "+money(totalCheck)+". Você vai para o WhatsApp da Pacco para confirmar a entrega.",yesLabel:"Enviar",
@@ -782,7 +871,19 @@ function sendOrder(){
     return q+"x "+i.name+" ("+money(q*i.price)+")";
   });
   const obs=document.getElementById("obs").value.trim();
-  const msg="Olá, Pacco! Quero fazer um pedido pelo site.\n\n"+lines.join("\n")+(obs?"\n\nObservação "+obs:"")+"\n\nTotal dos itens "+money(total)+"\nPode me passar a entrega e o prazo?";
+  const endereco=document.getElementById("endereco").value.trim();
+  const complemento=document.getElementById("complemento").value.trim();
+  const troco=document.getElementById("troco").value.trim();
+  let msg="Olá, Pacco! Quero fazer um pedido pelo site.\n\n"+lines.join("\n");
+  msg+="\n\nTotal dos itens "+money(total);
+  const nome=document.getElementById("nomeCliente").value.trim();
+  msg+="\nNome "+nome;
+  msg+=tipoPedido==="Entrega"?"\nEntrega no endereço "+endereco+(complemento?", "+complemento:""):"\nRetirada na loja";
+  msg+="\nPagamento "+pagamento;
+  if(pagamento==="Dinheiro")msg+=troco?"\nTroco para "+troco:"\nSem troco";
+  if(pontoCarne)msg+="\nPonto da carne "+pontoCarne;
+  if(obs)msg+="\nObservação "+obs;
+  msg+="\n\nPode me passar a entrega e o prazo?";
   window.open("https://wa.me/5521984222983?text="+encodeURIComponent(msg),"_blank");
 }
 renderCart();
