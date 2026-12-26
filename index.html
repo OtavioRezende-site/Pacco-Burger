@@ -105,7 +105,7 @@ section{padding:96px 0}
 .dest-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 44px rgba(29,11,11,.10);transition:transform .35s}
 .dest-card:hover{transform:translateY(-8px) rotate(-.6deg)}
 .dest-card .ph{position:relative;overflow:hidden;background:#f6e3d3}
-.dest-card .ph img{width:100%;aspect-ratio:1/.82;object-fit:cover;transition:transform .6s}
+.dest-card .ph img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .6s}
 .dest-card:hover .ph img{transform:scale(1.07)}
 .tag{position:absolute;top:16px;left:16px;background:var(--cheddar);color:var(--ink);font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:11px;padding:8px 13px;border-radius:999px;transform:rotate(-3deg)}
 .dest-body{padding:24px}
@@ -131,14 +131,14 @@ section{padding:96px 0}
 .menu-cat-head p{color:var(--muted);font-weight:700}
 .burger-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:30px}
 .burger-card{display:grid;grid-template-columns:44% 56%;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 16px 40px rgba(29,11,11,.09)}
-.burger-card .ph{position:relative;min-height:270px;background:#f6e3d3}
+.burger-card .ph{position:relative;aspect-ratio:1/1;background:#f6e3d3}
 .burger-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .burger-body{padding:26px;display:flex;flex-direction:column}
 .burger-body h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:27px;margin-bottom:8px}
 .burger-body p{color:var(--muted);line-height:1.55;font-size:14.5px;font-weight:500;flex:1}
 .list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
-.list-item{display:flex;gap:18px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 12px 32px rgba(29,11,11,.08);align-items:center}
-.list-item img{width:104px;height:104px;border-radius:16px;object-fit:cover;flex:none;background:#f6e3d3}
+.list-item{display:flex;gap:20px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 12px 32px rgba(29,11,11,.08);align-items:center}
+.list-item img{width:172px;height:172px;border-radius:16px;object-fit:cover;flex:none;background:#f6e3d3}
 .list-item h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;margin-bottom:4px}
 .list-item p{color:var(--muted);font-size:13.5px;line-height:1.5;font-weight:500}
 .list-item .price-row{margin-top:10px}
@@ -251,13 +251,13 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
   .fc1{right:2px;top:auto;bottom:110px}
   .fc2{left:2px;bottom:14px}
   .burger-card{grid-template-columns:1fr}
-  .burger-card .ph{min-height:240px}
+  .burger-card .ph{aspect-ratio:1/1}
   .info-grid{grid-template-columns:1fr}
   .sobre-feats{grid-template-columns:1fr 1fr 1fr;gap:10px}
   .feat{padding:14px}
   .feat strong{font-size:24px}
   section{padding:70px 0}
-  .list-item img{width:86px;height:86px}
+  .list-item img{width:128px;height:128px}
   .list-item .price-row{flex-wrap:wrap}
   .menu-cat-head h3{font-size:32px}
 }
@@ -278,7 +278,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
       <a href="#avaliacoes">Avaliações</a>
       <a href="#info">Informações</a>
     </nav>
-    <a class="btn btn-red" href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">Pedir agora</a>
+    <a class="btn btn-red" href="#cardapio">Pedir agora</a>
     <button class="cart-btn" id="openCart" aria-label="Abrir sacola">🛍<span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
@@ -329,7 +329,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
           <span class="kicker">Cardápio completo</span>
           <h2>Escolhe o<br>seu <em>Pacco</em></h2>
         </div>
-        <p>Monte sua sacola aqui e finalize pelo WhatsApp, ou peça direto na plataforma da loja. Preços e fotos reais do cardápio oficial.</p>
+        <p>Monte sua sacola aqui e finalize o pedido pelo WhatsApp. Preços e fotos reais dos itens da Pacco.</p>
       </div>
     </div>
     <div class="catbar">
@@ -377,7 +377,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
           <span class="kicker">Quem provou, aprovou</span>
           <h2>Avaliações<br>de <em>verdade</em></h2>
         </div>
-        <p>Nota máxima no Google e quase nota máxima na plataforma de pedidos. Quem pede uma vez, volta para pedir de novo.</p>
+        <p>Nota máxima no Google e quase nota máxima nos pedidos. Quem pede uma vez, volta para pedir de novo.</p>
       </div>
       <div class="notas">
         <article class="nota-card reveal">
@@ -389,8 +389,8 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
         <article class="nota-card reveal">
           <div class="big">4,9</div>
           <div class="stars">★★★★★</div>
-          <h4>Na plataforma</h4>
-          <p>66 avaliações de clientes que já pediram pelo cardápio oficial.</p>
+          <h4>Nos pedidos</h4>
+          <p>66 avaliações de clientes que já pediram na Pacco.</p>
         </article>
         <article class="nota-card reveal">
           <div class="stars" style="margin-top:6px">★★★★★</div>
@@ -425,12 +425,12 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
         <article class="info-card reveal">
           <div class="ico">✆</div>
           <h4>Pedidos</h4>
-          <p>WhatsApp <a href="https://wa.me/5521984222983" target="_blank" rel="noopener">(21) 98422 2983</a><br>ou pela <a href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">plataforma oficial</a>.</p>
+          <p>Monte sua sacola no cardápio daqui e finalize pelo WhatsApp.<br><a href="https://wa.me/5521984222983" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
         </article>
         <article class="info-card reveal">
           <div class="ico">▣</div>
           <h4>Pagamento</h4>
-          <p>Pix, dinheiro e cartões de crédito e débito, conforme a plataforma da loja.</p>
+          <p>Pix, dinheiro e cartões de crédito e débito.</p>
         </article>
       </div>
     </div>
@@ -442,7 +442,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
       <h2>A melhor parte<br>do seu dia</h2>
       <p>A fome bateu? Então já sabe o que fazer.</p>
       <div class="row">
-        <a class="btn btn-white" href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">Fazer meu pedido</a>
+        <a class="btn btn-white" href="#cardapio">Fazer meu pedido</a>
         <a class="btn btn-dark" href="https://www.instagram.com/pacco.burger" target="_blank" rel="noopener">Ver o Instagram</a>
         <a class="btn btn-outline" style="border-color:#fff;color:#fff" href="https://g.page/r/CVRukhIRDht8EBM/review" target="_blank" rel="noopener">Avaliar no Google</a>
       </div>
@@ -480,9 +480,8 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
   <div class="drawer-items" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="total-row"><span>Total</span><span class="price" id="cartTotal">R$ 0,00</span></div>
-    <p>A entrega é calculada pela loja conforme o seu endereço. Finalize pelo WhatsApp ou peça direto na plataforma oficial.</p>
+    <p>A entrega é calculada pela loja conforme o seu endereço. Finalize o pedido pelo WhatsApp.</p>
     <button class="btn btn-red" id="finishWa">Finalizar no WhatsApp</button>
-    <a class="btn btn-outline" href="https://app.cardapioweb.com/pacco_burger" target="_blank" rel="noopener">Pedir na plataforma</a>
   </div>
 </aside>
 <div class="toast" id="toast">Item adicionado à sacola</div>
