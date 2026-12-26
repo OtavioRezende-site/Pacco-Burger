@@ -610,7 +610,6 @@ function addToCart(id,btn){
     cart.set(id,(cart.get(id)||0)+1); renderCart();
     const cartBtn=document.getElementById("openCart");
     cartBtn.classList.remove("bump"); void cartBtn.offsetWidth; cartBtn.classList.add("bump");
-    showToast(item.name+" entrou na sacola. Toque na sacola para ver.");
   };
   const card=btn?btn.closest("[data-name]"):null;
   const img=card?card.querySelector("img"):null;
