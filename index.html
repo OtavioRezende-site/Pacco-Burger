@@ -227,6 +227,18 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 .total-row .price{font-size:36px}
 .drawer-foot p{color:var(--muted);font-size:13px;font-weight:700;margin-bottom:16px;line-height:1.5}
 .drawer-foot .btn{width:100%;margin-bottom:10px}
+.remove-item{display:block;margin-top:6px;color:var(--red);font-weight:900;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+.clear-cart{width:100%;padding:12px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.confirm-bg{position:fixed;inset:0;background:rgba(29,11,11,.62);z-index:130;display:none;place-items:center;padding:22px}
+.confirm-bg.open{display:grid}
+.confirm-box{background:#fff;border-radius:26px;padding:28px;max-width:380px;width:100%;text-align:center;box-shadow:var(--shadow);animation:confirmIn .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes confirmIn{from{transform:scale(.9) translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.confirm-box img{width:76px;height:76px;border-radius:18px;object-fit:cover;margin:0 auto 16px}
+.confirm-box h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:25px;line-height:1.15;margin-bottom:10px}
+.confirm-box p{color:var(--muted);font-weight:600;line-height:1.55;margin-bottom:22px}
+.confirm-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.confirm-actions .btn{padding:15px 10px}
+.btn-ghost{background:#f3e7dd;color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:var(--ink);color:#fff;font-weight:900;padding:16px 26px;border-radius:999px;z-index:120;transition:transform .4s;box-shadow:var(--shadow);white-space:nowrap}
 .toast.show{transform:translate(-50%,0)}
 .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 32px rgba(37,211,102,.45);transition:transform .25s;text-decoration:none}
@@ -488,8 +500,20 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
     <div class="total-row"><span>Total</span><span class="price" id="cartTotal">R$ 0,00</span></div>
     <p>A entrega é calculada pela loja conforme o seu endereço. Finalize o pedido pelo WhatsApp.</p>
     <button class="btn btn-red" id="finishWa">Finalizar no WhatsApp</button>
+    <button class="clear-cart" id="clearCart">Esvaziar sacola</button>
   </div>
 </aside>
+<div class="confirm-bg" id="confirmBg" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="confirm-box">
+    <img id="confirmImg" src="assets/logo.webp" alt="">
+    <h4 id="confirmTitle">Tem certeza?</h4>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirmNo">Voltar</button>
+      <button class="btn btn-red" id="confirmYes">Confirmar</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast">Item adicionado à sacola</div>
 
 <script>
@@ -596,7 +620,7 @@ function renderCart(){
     box.innerHTML=[...cart.entries()].map(([id,q])=>{
       const i=byId(id); count+=q; total+=q*i.price;
       return `<div class="cart-item"><img src="${i.img}" alt="${i.name}">
-        <div><h5>${i.name}</h5><span class="unit">${money(i.price)} cada</span></div>
+        <div><h5>${i.name}</h5><span class="unit">${money(i.price)} cada</span><button class="remove-item" data-remove="${id}">Remover</button></div>
         <div class="qty"><button data-dec="${id}" aria-label="Diminuir">−</button><strong>${q}</strong><button data-inc="${id}" aria-label="Aumentar">+</button></div>
       </div>`;
     }).join("");
@@ -624,15 +648,39 @@ function addToCart(id,btn){
   }));
   setTimeout(()=>{fly.remove();finish();},800);
 }
+let pendingConfirm=null;
+function askConfirm({title,text,img,yesLabel,action}){
+  document.getElementById("confirmTitle").textContent=title;
+  document.getElementById("confirmText").textContent=text;
+  document.getElementById("confirmImg").src=img||"assets/logo.webp";
+  document.getElementById("confirmYes").textContent=yesLabel||"Confirmar";
+  pendingConfirm=action;
+  document.getElementById("confirmBg").classList.add("open");
+}
+function closeConfirm(){document.getElementById("confirmBg").classList.remove("open");pendingConfirm=null;}
+document.getElementById("confirmNo").addEventListener("click",closeConfirm);
+document.getElementById("confirmBg").addEventListener("click",e=>{if(e.target.id==="confirmBg")closeConfirm();});
+document.getElementById("confirmYes").addEventListener("click",()=>{const a=pendingConfirm;closeConfirm();if(a)a();});
+function askRemove(id){
+  const i=byId(id);
+  askConfirm({title:"Remover da sacola?",text:i.name+" vai sair da sua sacola.",img:i.img,yesLabel:"Remover",
+    action:()=>{cart.delete(id);renderCart();}});
+}
 document.addEventListener("click",e=>{
-  const add=e.target.closest("[data-add]"), inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
+  const add=e.target.closest("[data-add]"), inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]"), rem=e.target.closest("[data-remove]");
   if(add)addToCart(add.dataset.add,add);
   if(inc){cart.set(inc.dataset.inc,cart.get(inc.dataset.inc)+1);renderCart();}
+  if(rem)askRemove(rem.dataset.remove);
   if(dec){
     const id=dec.dataset.dec, q=cart.get(id)-1;
-    if(q<=0)cart.delete(id); else cart.set(id,q);
-    renderCart();
+    if(q<=0)askRemove(id);
+    else{cart.set(id,q);renderCart();}
   }
+});
+document.getElementById("clearCart").addEventListener("click",()=>{
+  if(!cart.size){showToast("Sua sacola já está vazia");return;}
+  askConfirm({title:"Esvaziar a sacola?",text:"Todos os itens vão sair da sua sacola.",yesLabel:"Esvaziar",
+    action:()=>{cart.clear();renderCart();}});
 });
 function openDrawer(){drawer.classList.add("open");bg.classList.add("open");document.documentElement.style.overflow="hidden";document.body.style.overflow="hidden";}
 function closeDrawer(){drawer.classList.remove("open");bg.classList.remove("open");document.documentElement.style.overflow="";document.body.style.overflow="";}
@@ -641,6 +689,12 @@ document.getElementById("closeCart").addEventListener("click",closeDrawer);
 bg.addEventListener("click",closeDrawer);
 document.getElementById("finishWa").addEventListener("click",()=>{
   if(!cart.size){showToast("Escolhe um item primeiro");return;}
+  let totalCheck=0,countCheck=0;
+  cart.forEach((q,id)=>{totalCheck+=q*byId(id).price;countCheck+=q;});
+  askConfirm({title:"Enviar o pedido?",text:countCheck+(countCheck>1?" itens":" item")+" no total de "+money(totalCheck)+". Você vai para o WhatsApp da Pacco para confirmar a entrega.",yesLabel:"Enviar",
+    action:sendOrder});
+});
+function sendOrder(){
   let total=0;
   const lines=[...cart.entries()].map(([id,q])=>{
     const i=byId(id); total+=q*i.price;
@@ -648,8 +702,21 @@ document.getElementById("finishWa").addEventListener("click",()=>{
   });
   const msg="Olá, Pacco! Quero fazer um pedido pelo site.\n\n"+lines.join("\n")+"\n\nTotal dos itens "+money(total)+"\nPode me passar a entrega e o prazo?";
   window.open("https://wa.me/5521984222983?text="+encodeURIComponent(msg),"_blank");
-});
+}
 renderCart();
+
+/* confirmacao antes de sair do site pelos botoes externos */
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="https://"]');
+  if(!a)return;
+  e.preventDefault();
+  const href=a.href;
+  let title="Sair do site?", text="Você vai sair do site da Pacco para continuar.";
+  if(href.includes("wa.me")){title="Chamar no WhatsApp?";text="Você vai para o WhatsApp da Pacco para tirar sua dúvida.";}
+  else if(href.includes("instagram.com")){title="Ver o Instagram?";text="Você vai para o Instagram da Pacco Burger.";}
+  else if(href.includes("g.page")){title="Avaliar no Google?";text="Você vai para a avaliação da Pacco no Google.";}
+  askConfirm({title,text,yesLabel:"Continuar",action:()=>window.open(href,"_blank","noopener")});
+});
 
 /* animacoes de rolagem */
 const io=new IntersectionObserver(entries=>{
