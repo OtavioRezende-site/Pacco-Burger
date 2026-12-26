@@ -53,7 +53,12 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-outline{border:3px solid var(--ink);color:var(--ink);background:transparent}
 .cart-btn{position:relative;width:56px;height:56px;border-radius:50%;background:var(--ink);display:grid;place-items:center;flex:none;overflow:visible}
-.cart-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2.5px solid var(--ink)}
+.cart-btn svg{width:38px;height:38px;overflow:visible}
+.cart-btn.bump{animation:sacolaPula .65s cubic-bezier(.28,.84,.42,1)}
+.cart-btn.bump .cart-count{animation:contadorPop .65s cubic-bezier(.28,.84,.42,1)}
+@keyframes sacolaPula{0%{transform:scale(1)}25%{transform:scale(1.18) rotate(-7deg)}50%{transform:scale(1.08) rotate(6deg)}75%{transform:scale(1.14) rotate(-3deg)}100%{transform:scale(1)}}
+@keyframes contadorPop{0%{transform:scale(1)}40%{transform:scale(1.55)}100%{transform:scale(1)}}
+.fly-item{position:fixed;z-index:200;border-radius:22px;object-fit:cover;pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:all .78s cubic-bezier(.5,-.1,.25,1)}
 .cart-count{position:absolute;top:-4px;right:-4px;background:var(--cheddar);color:var(--ink);font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
 
 /* hero */
@@ -280,7 +285,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
       <a href="#info">Informações</a>
     </nav>
     <a class="btn btn-red" href="#cardapio">Pedir agora</a>
-    <button class="cart-btn" id="openCart" aria-label="Abrir sacola"><img src="assets/sacola-pacco.webp" alt="Embalagem da Pacco"><span class="cart-count" id="cartCount">0</span></button>
+    <button class="cart-btn" id="openCart" aria-label="Abrir sacola com os itens adicionados" title="Ver sua sacola"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><pattern id="quad" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#e4000f"/><rect x="4" y="4" width="4" height="4" fill="#e4000f"/></pattern></defs><path d="M22 20c0-7 4-12 10-12s10 5 10 12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 20h36l3 36a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4Z" fill="#fff"/><path d="M14 20h36l.8 9H13.2Z" fill="url(#quad)"/><path d="M12.4 47h39.2l.7 9a4 4 0 0 1-4 4H15.7a4 4 0 0 1-4-4Z" fill="url(#quad)"/><text x="32" y="43" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="#e4000f" letter-spacing=".5">PACCO</text></svg><span class="cart-count" id="cartCount">0</span></button>
   </div>
 </header>
 
@@ -599,13 +604,30 @@ function renderCart(){
   document.getElementById("cartCount").textContent=count;
   document.getElementById("cartTotal").textContent=money(total);
 }
-function addToCart(id){
-  cart.set(id,(cart.get(id)||0)+1); renderCart();
-  showToast(byId(id).name+" entrou na sacola");
+function addToCart(id,btn){
+  const item=byId(id);
+  const finish=()=>{
+    cart.set(id,(cart.get(id)||0)+1); renderCart();
+    const cartBtn=document.getElementById("openCart");
+    cartBtn.classList.remove("bump"); void cartBtn.offsetWidth; cartBtn.classList.add("bump");
+    showToast(item.name+" entrou na sacola. Toque na sacola para ver.");
+  };
+  const card=btn?btn.closest("[data-name]"):null;
+  const img=card?card.querySelector("img"):null;
+  if(!img||matchMedia("(prefers-reduced-motion: reduce)").matches){finish();return;}
+  const from=img.getBoundingClientRect(), to=document.getElementById("openCart").getBoundingClientRect();
+  const fly=document.createElement("img");
+  fly.src=item.img; fly.className="fly-item"; fly.alt="";
+  Object.assign(fly.style,{left:from.left+"px",top:from.top+"px",width:from.width+"px",height:from.height+"px"});
+  document.body.appendChild(fly);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    Object.assign(fly.style,{left:(to.left+to.width/2-14)+"px",top:(to.top+to.height/2-14)+"px",width:"28px",height:"28px",borderRadius:"50%",opacity:".35",transform:"rotate(14deg)"});
+  }));
+  setTimeout(()=>{fly.remove();finish();},800);
 }
 document.addEventListener("click",e=>{
   const add=e.target.closest("[data-add]"), inc=e.target.closest("[data-inc]"), dec=e.target.closest("[data-dec]");
-  if(add)addToCart(add.dataset.add);
+  if(add)addToCart(add.dataset.add,add);
   if(inc){cart.set(inc.dataset.inc,cart.get(inc.dataset.inc)+1);renderCart();}
   if(dec){
     const id=dec.dataset.dec, q=cart.get(id)-1;
