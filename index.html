@@ -874,15 +874,16 @@ function sendOrder(){
   const endereco=document.getElementById("endereco").value.trim();
   const complemento=document.getElementById("complemento").value.trim();
   const troco=document.getElementById("troco").value.trim();
-  let msg="Olá, Pacco! Quero fazer um pedido pelo site.\n\n"+lines.join("\n");
-  msg+="\n\nTotal dos itens "+money(total);
   const nome=document.getElementById("nomeCliente").value.trim();
-  msg+="\nNome "+nome;
-  msg+=tipoPedido==="Entrega"?"\nEntrega no endereço "+endereco+(complemento?", "+complemento:""):"\nRetirada na loja";
-  msg+="\nPagamento "+pagamento;
+  let msg="Olá, Pacco! Quero fazer um pedido pelo site.";
+  msg+="\n\nPEDIDO\n"+lines.join("\n");
+  msg+="\n\nTotal dos itens "+money(total);
+  msg+="\n\nCLIENTE\n"+nome;
+  msg+=tipoPedido==="Entrega"?"\n\nENTREGA\n"+endereco+(complemento?"\n"+complemento:""):"\n\nRETIRADA NA LOJA";
+  msg+="\n\nPAGAMENTO\n"+pagamento;
   if(pagamento==="Dinheiro")msg+=troco?"\nTroco para "+troco:"\nSem troco";
-  if(pontoCarne)msg+="\nPonto da carne "+pontoCarne;
-  if(obs)msg+="\nObservação "+obs;
+  if(pontoCarne)msg+="\n\nPONTO DA CARNE\n"+pontoCarne;
+  if(obs)msg+="\n\nOBSERVAÇÃO\n"+obs;
   msg+="\n\nPode me passar a entrega e o prazo?";
   window.open("https://wa.me/5521984222983?text="+encodeURIComponent(msg),"_blank");
 }
