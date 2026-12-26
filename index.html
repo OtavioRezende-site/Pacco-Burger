@@ -222,6 +222,16 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
 .qty button{width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:16px}
 .qty strong{min-width:18px;text-align:center}
 .cart-empty{text-align:center;color:var(--muted);font-weight:800;padding:50px 10px;line-height:1.7}
+.recs{padding:16px 22px 4px;border-top:2px dashed rgba(227,6,19,.35);background:#fff}
+.recs h4{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:19px;margin-bottom:4px}
+.recs p{color:var(--muted);font-size:12.5px;font-weight:700;margin-bottom:12px}
+.rec-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:14px;scrollbar-width:none}
+.rec-row::-webkit-scrollbar{display:none}
+.rec-card{flex:0 0 128px;background:var(--paper);border-radius:18px;padding:10px;text-align:left;box-shadow:0 8px 22px rgba(29,11,11,.08)}
+.rec-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.rec-card h5{font-size:13px;font-weight:900;line-height:1.25;min-height:32px}
+.rec-card .rec-price{color:var(--red);font-family:'Anton',sans-serif;font-size:17px;display:block;margin:4px 0 8px}
+.rec-add{width:100%;background:var(--ink);color:#fff;border-radius:999px;padding:9px 6px;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .drawer-foot{padding:22px;border-top:2px dashed rgba(227,6,19,.4);background:#fff}
 .total-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:900;text-transform:uppercase}
 .total-row .price{font-size:36px}
@@ -496,6 +506,7 @@ footer{background:var(--ink);color:#cdb9b3;padding:56px 0 110px}
     <button class="close-x" id="closeCart" aria-label="Fechar sacola">✕</button>
   </div>
   <div class="drawer-items" id="cartItems"></div>
+  <div class="recs" id="recs"></div>
   <div class="drawer-foot">
     <div class="total-row"><span>Total</span><span class="price" id="cartTotal">R$ 0,00</span></div>
     <p>A entrega é calculada pela loja conforme o seu endereço. Finalize o pedido pelo WhatsApp.</p>
@@ -627,6 +638,40 @@ function renderCart(){
   }
   document.getElementById("cartCount").textContent=count;
   document.getElementById("cartTotal").textContent=money(total);
+  renderRecs();
+}
+function renderRecs(){
+  const box=document.getElementById("recs");
+  const ids=[...cart.keys()];
+  const has=id=>cart.has(id);
+  const cat=c=>ids.some(id=>byId(id).cat===c);
+  const temBurger=cat("burgers"), temCombo=cat("combos"), temBebida=cat("bebidas"), temBatata=cat("acompanhamentos"), temMolho=cat("molhos");
+  const comboComBebida=has("combinho")||has("combo-casal");
+  const comboComBatata=has("combinho")||has("combo-casal")||has("combo-viciados");
+  let title="Combina com seu pedido", sub="Completa a sacola sem sair daqui";
+  const picks=[];
+  const push=id=>{if(!has(id)&&!picks.includes(id))picks.push(id);};
+  if(!cart.size){
+    title="Os mais pedidos"; sub="Começa por um desses";
+    push("prime-cheddar");push("combinho");push("coca");
+  }else{
+    if((temBurger||temCombo||temBatata)&&!temBebida&&!comboComBebida)push("coca");
+    if(temBurger&&!temBatata&&!comboComBatata)push("batata-crocante");
+    if((temBurger||temCombo||temBatata)&&!temMolho)push("maionese-defumada");
+    if(!temBurger&&!temCombo){push("prime-cheddar");push("basic");}
+    if(temCombo&&!temMolho)push("creme-cheddar");
+    if((temBurger||temCombo)&&temBebida&&!temBatata&&!comboComBatata)push("batata-especial");
+    if(temBurger&&temBatata&&!temBebida&&!comboComBebida)push("guarana");
+    if(temMolho&&!temBatata&&!comboComBatata)push("batata-especial");
+    ["coca","batata-especial","molho-ranch","guarana-zero"].forEach(push);
+  }
+  const shown=picks.slice(0,3);
+  if(!shown.length){box.innerHTML="";box.style.display="none";return;}
+  box.style.display="";
+  box.innerHTML=`<h4>${title}</h4><p>${sub}</p><div class="rec-row">`+shown.map(id=>{
+    const i=byId(id);
+    return `<article class="rec-card"><img src="${i.img}" alt="${i.name} da Pacco Burger"><h5>${i.name}</h5><span class="rec-price">${money(i.price)}</span><button class="rec-add" data-add="${i.id}">Adicionar +</button></article>`;
+  }).join("")+"</div>";
 }
 function addToCart(id,btn){
   const item=byId(id);
@@ -637,7 +682,7 @@ function addToCart(id,btn){
   };
   const card=btn?btn.closest("[data-name]"):null;
   const img=card?card.querySelector("img"):null;
-  if(!img||matchMedia("(prefers-reduced-motion: reduce)").matches){finish();return;}
+  if(!img||drawer.classList.contains("open")||matchMedia("(prefers-reduced-motion: reduce)").matches){finish();return;}
   const from=img.getBoundingClientRect(), to=document.getElementById("openCart").getBoundingClientRect();
   const fly=document.createElement("img");
   fly.src=item.img; fly.className="fly-item"; fly.alt="";
