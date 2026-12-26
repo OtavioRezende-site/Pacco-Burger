@@ -884,7 +884,7 @@ function sendOrder(){
   if(pagamento==="Dinheiro")msg+=troco?"\nTroco para "+troco:"\nSem troco";
   if(pontoCarne)msg+="\n\nPONTO DA CARNE\n"+pontoCarne;
   if(obs)msg+="\n\nOBSERVAÇÃO\n"+obs;
-  msg+="\n\nPode me passar a entrega e o prazo?";
+
   window.open("https://wa.me/5521984222983?text="+encodeURIComponent(msg),"_blank");
 }
 renderCart();
